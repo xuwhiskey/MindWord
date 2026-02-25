@@ -1,0 +1,14 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+logs/
+*.log
+.git/
+.gitignore
+.env
+apps/oss/uploads/
+*.md
+.vscode/
+.idea/

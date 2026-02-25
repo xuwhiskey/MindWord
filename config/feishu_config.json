@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "apps": [
+    {
+      "app_id": "",
+      "app_secret": "",
+      "application_id": "",
+      "chat_ids": [],
+      "mode": "ws",
+      "encrypt_key": "",
+      "verification_token": ""
+    }
+  ]
+}

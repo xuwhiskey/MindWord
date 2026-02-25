@@ -1,0 +1,64 @@
+/* 建议定义在全局变量中，这里直接写出以便理解 */
+:root {
+  --app-layout-bg-color: #f0f4f9; /* Gemini 标志性的浅蓝灰背景 */
+  --app-header-bg-color: #ffffff; /* 头部通常为纯白 */
+  --app-header-height: 64px;      /* 稍微增高头部，增加呼吸感 */
+}
+
+.app-layout {
+  background-color: var(--app-layout-bg-color);
+  width: 100vw;
+  height: 100vh; /* 强制占满视口 */
+  overflow: hidden; /* 防止最外层出现滚动条 */
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--app-header-bg-color);
+  position: fixed;
+  width: 100%;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  /* Gemini 风格：移除底部硬边框，改用极淡的阴影或完全扁平 */
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02); 
+  transition: all 0.3s ease;
+}
+
+.app-main {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  /* 关键：配合 fixed header 的内边距 */
+  padding: var(--app-header-height) 0 0 !important;
+  box-sizing: border-box;
+  
+  /* 内容区域独立滚动 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  /* 继承 Gemini 背景色，让内部卡片显得是悬浮的 */
+  background-color: var(--app-layout-bg-color);
+
+  /* 美化滚动条 (Chrome/Edge/Safari) */
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #dadce0;
+    border-radius: 4px;
+    &:hover {
+      background: #bdc1c6;
+    }
+  }
+
+  /* 处理过期警告条的高度偏移 */
+  &.isExpire {
+    padding-top: calc(var(--app-header-height) + 40px) !important;
+  }
+}

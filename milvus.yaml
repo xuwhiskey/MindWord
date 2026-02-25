@@ -1,0 +1,57 @@
+# Milvus配置文件
+# 适用于MindWord应用的向量数据库配置
+
+# 服务配置
+service:
+  type: "milvus"
+  version: "2.3.3"
+
+# 集群配置
+cluster:
+  enable: false  # 单机模式
+
+# 通用配置
+common:
+  defaultIndexType: "IVF_FLAT"
+  defaultMetricType: "COSINE"
+
+# 数据节点配置
+dataCoord:
+  segment:
+    maxSize: 512  # MB
+    sealProportion: 0.25
+    maxLifetime: 24  # hours
+
+# 查询节点配置
+queryCoord:
+  autoBalance: true
+  overloadThreshold: 0.8
+
+# 索引配置
+indexCoord:
+  enableIndex: true
+  indexTaskSchedulerInterval: 10  # seconds
+
+# 存储配置
+storage:
+  path: "/var/lib/milvus/data"
+  autoFlushInterval: 1  # seconds
+
+# 日志配置
+log:
+  level: "INFO"
+  file:
+    maxSize: 300  # MB
+    maxAge: 30    # days
+    maxBackups: 10
+
+# 缓存配置
+cache:
+  maxCacheSize: 4  # GB
+  cacheSizePercentage: 0.1
+
+# 性能配置
+quotaAndLimits:
+  enabled: true
+  maxMemoryPercentage: 90
+  maxDiskPercentage: 90

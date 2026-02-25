@@ -1,0 +1,39 @@
+[SYS] 2026/02/25 - 06:04:15 | One API v0.6.7 started 
+[SYS] 2026/02/25 - 06:04:15 | SQL_DSN not set, using SQLite as database 
+[SYS] 2026/02/25 - 06:04:15 | database migration started 
+[SYS] 2026/02/25 - 06:04:17 | database migrated 
+[SYS] 2026/02/25 - 06:04:17 | no user exists, creating a root user for you: username is root, password is 123456 
+[SYS] 2026/02/25 - 06:04:17 | REDIS_CONN_STRING not set, Redis is not enabled 
+[SYS] 2026/02/25 - 06:04:17 | using theme default 
+[SYS] 2026/02/25 - 06:04:17 | initializing token encoders 
+[SYS] 2026/02/25 - 06:07:38 | token encoders initialized 
+[SYS] 2026/02/25 - 06:07:38 | server started on http://localhost:3000 
+[GIN] 2026/02/25 - 06:37:59 | 2026022506375979591907725701720 | 200 |  121.934909ms |      172.18.0.1 |     GET /
+[GIN] 2026/02/25 - 06:38:00 | 2026022506380014407625265439137 | 200 |    9.105449ms |      172.18.0.1 |     GET /api/status
+[GIN] 2026/02/25 - 06:38:00 | 2026022506380015477671796844233 | 200 |     157.984µs |      172.18.0.1 |     GET /api/home_page_content
+[GIN] 2026/02/25 - 06:38:00 | 2026022506380015452739047629481 | 200 |   17.164148ms |      172.18.0.1 |     GET /api/notice
+[GIN] 2026/02/25 - 06:49:05 | 2026022506490599131583375255817 | 200 |     720.446µs |      172.18.0.1 |     GET /
+[GIN] 2026/02/25 - 06:49:06 | 2026022506490618710439585998751 | 200 |     689.876µs |      172.18.0.1 |     GET /api/status
+[GIN] 2026/02/25 - 06:49:06 | 2026022506490621085483187703550 | 200 |     162.733µs |      172.18.0.1 |     GET /api/notice
+[GIN] 2026/02/25 - 06:49:06 | 2026022506490621083538470852150 | 200 |     658.456µs |      172.18.0.1 |     GET /api/home_page_content
+[GIN] 2026/02/25 - 06:49:16 | 2026022506491681555628824286389 | 401 |    1.412195ms |      172.18.0.1 |     GET /api/channel/?p=0
+[GIN] 2026/02/25 - 06:49:16 | 2026022506491681881218612820518 | 401 |    1.865727ms |      172.18.0.1 |     GET /api/models
+[GIN] 2026/02/25 - 06:49:16 | 2026022506491690447790549660566 | 200 |    1.010246ms |      172.18.0.1 |     GET /login?expired=true
+[GIN] 2026/02/25 - 06:49:16 | 2026022506491698894461006727992 | 200 |     244.547µs |      172.18.0.1 |     GET /api/status
+[GIN] 2026/02/25 - 06:49:17 | 2026022506491791764923620110824 | 401 |     377.198µs |      172.18.0.1 |     GET /api/token/?p=0&order=
+[GIN] 2026/02/25 - 06:49:17 | 2026022506491794962435370652475 | 200 |     210.208µs |      172.18.0.1 |     GET /login?expired=true
+[GIN] 2026/02/25 - 06:49:18 | 202602250649181738996794574585 | 200 |     355.566µs |      172.18.0.1 |     GET /api/status
+[GIN] 2026/02/25 - 06:49:18 | 2026022506491875792938213807445 | 401 |     261.716µs |      172.18.0.1 |     GET /api/channel/?p=0
+[GIN] 2026/02/25 - 06:49:18 | 2026022506491876309580447239394 | 401 |     382.283µs |      172.18.0.1 |     GET /api/models
+[GIN] 2026/02/25 - 06:49:18 | 2026022506491879728975399674484 | 200 |     308.997µs |      172.18.0.1 |     GET /login?expired=true
+[GIN] 2026/02/25 - 06:49:18 | 2026022506491882269750765066740 | 200 |     167.003µs |      172.18.0.1 |     GET /login?expired=true
+[GIN] 2026/02/25 - 06:49:18 | 2026022506491890818466647657510 | 200 |      294.81µs |      172.18.0.1 |     GET /api/status
+[SYS] 2026/02/25 - 09:42:16 | One API v0.6.7 started 
+[SYS] 2026/02/25 - 09:42:16 | SQL_DSN not set, using SQLite as database 
+[SYS] 2026/02/25 - 09:42:16 | database migration started 
+[SYS] 2026/02/25 - 09:42:16 | database migrated 
+[SYS] 2026/02/25 - 09:42:16 | REDIS_CONN_STRING not set, Redis is not enabled 
+[SYS] 2026/02/25 - 09:42:16 | using theme default 
+[SYS] 2026/02/25 - 09:42:16 | initializing token encoders 
+[SYS] 2026/02/25 - 09:42:22 | token encoders initialized 
+[SYS] 2026/02/25 - 09:42:22 | server started on http://localhost:3000 

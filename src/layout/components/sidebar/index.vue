@@ -1,0 +1,70 @@
+<template>
+  <div class="gemini-sidebar">
+    <div v-if="showBreadcrumb" class="sidebar-breadcrumb pl-4 pt-4 pb-2">
+      <AppBreadcrumb />
+    </div>
+    <el-scrollbar wrap-class="scrollbar-wrapper">
+      <el-menu :default-active="activeMenu" router class="gemini-menu">
+        <sidebar-item
+          v-hasPermission="menu.meta?.permission"
+          v-for="(menu, index) in subMenuList"
+          :key="index"
+          :menu="menu"
+          :activeMenu="activeMenu"
+        >
+        </sidebar-item>
+      </el-menu>
+    </el-scrollbar>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { getChildRouteListByPathAndName } from '@/router/index'
+import SidebarItem from './SidebarItem.vue'
+import AppBreadcrumb from './../breadcrumb/index.vue'
+
+const route = useRoute()
+
+const showBreadcrumb = computed(() => {
+  const { meta } = route as any
+  return meta?.breadcrumb
+})
+
+const subMenuList = computed(() => {
+  const { meta } = route
+  // Core logic: Fetch child menus based on current route metadata
+  return getChildRouteListByPathAndName(meta.parentPath, meta.parentName)
+})
+
+const activeMenu = computed(() => {
+  const { path, meta } = route
+  return meta.active || path
+})
+</script>
+
+<style lang="scss">
+.gemini-sidebar {
+  /* Ensure full height and width fill */
+  height: 100%;
+  width: 100%; 
+  box-sizing: border-box;
+  padding: 12px;
+  background-color: transparent;
+
+  .gemini-menu {
+    border: none !important;
+    background: transparent !important;
+    width: 100%;
+  }
+
+  .el-scrollbar {
+    /* Adjust height accounting for breadcrumb */
+    height: calc(100% - 60px); 
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+    }
+  }
+}
+</style>

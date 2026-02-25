@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  # -----------------------------------------------------------------------------
+  # PostgreSQL 服务 (来自片段 1 & 2)
+  # -----------------------------------------------------------------------------
+  postgres:
+    image: docker.m.daocloud.io/library/postgres:15
+    container_name: mindword_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespwd
+      POSTGRES_DB: db-default
+    ports:
+      - "127.0.0.1:5433:5432"  # 主机端口 5433 映射到容器端口 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  # -----------------------------------------------------------------------------
+  # Milvus 向量数据库服务 (来自片段 1)
+  # -----------------------------------------------------------------------------
+  milvus:
+    image: docker.m.daocloud.io/milvusdb/milvus:v2.3.3
+    container_name: mindword_milvus
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: "/var/lib/milvus/etcd"
+      COMMON_STORAGETYPE: "local"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    ports:
+      - "127.0.0.1:19530:19530"
+      - "127.0.0.1:9091:9091"
+    restart: always
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # -----------------------------------------------------------------------------
+  # Redis 服务 (来自片段 2)
+  # -----------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: mindwork-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------------
+  # Redis Commander 可视化管理工具 (来自片段 2)
+  # -----------------------------------------------------------------------------
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: mindwork-redis-commander
+    ports:
+      - "8081:8081"
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------------
+  # One-API 服务 (来自片段 3)
+  # 注意：原代码中服务名为 redis，已更正为 one-api 以避免冲突
+  # -----------------------------------------------------------------------------
+  one-api:
+    image: "registry.cn-shenzhen.aliyuncs.com/geekmaster/one-api:v0.6.7"
+    container_name: "one-api"
+    restart: always
+    environment:
+      - TZ="Asia/Shanghai"
+      # - SQL_DSN="root:123456@tcp(localhost:3306)/oneapi"
+    ports:
+      - "3005:3000"
+    volumes:
+      - ./data:/data  # 挂载当前目录下的 data 文件夹
+
+# -----------------------------------------------------------------------------
+# 数据卷定义 (全局)
+# -----------------------------------------------------------------------------
+volumes:
+  postgres_data:
+  milvus_data:
+  redis_data:
