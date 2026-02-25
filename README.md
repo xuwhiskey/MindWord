@@ -97,6 +97,19 @@ docker-compose up -d
   REDIS_URL=redis://host.docker.internal:6379/0 -e MILVUS_HOST=host.docker.internal -e DEBUG=false mindword
 ```
 
+或者（本地部署ollama服务，启动方式）
+```bash
+docker run -d `
+--name mindword `
+-p 8000:8000 `
+-e DATABASE_URL=postgresql://postgres:postgrespwd@host.docker.internal:5433/db-default `
+-e REDIS_URL=redis://host.docker.internal:6379/0 `
+-e MILVUS_HOST=host.docker.internal `
+-e OLLAMA_BASE_URL=http://host.docker.internal:11434 `
+-e DEBUG=false `
+mindword
+```
+
 
 ---
  http://localhost:8000/admin 是管理后台页面，http://localhost:8000/chat 是聊天页面
