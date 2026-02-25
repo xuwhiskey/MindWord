@@ -91,6 +91,8 @@ docker-compose up -d
 
 
 # 运行（确保基础设施已启动）
+
+```bash
   docker run -d --name mindword -p 8000:8000 -e DATABASE_URL=postgresql://postgres:postgrespwd@host.docker.internal:5433/db-default -e
   REDIS_URL=redis://host.docker.internal:6379/0 -e MILVUS_HOST=host.docker.internal -e DEBUG=false mindword
 ```
