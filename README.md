@@ -93,6 +93,7 @@ docker-compose up -d --build mindword
 # 构建镜像
 docker build -t mindword .
 
+<<<<<<< HEAD
 # 运行（需先启动基础设施：docker-compose up -d postgres milvus redis one-api）
 docker run -d --name mindword \
   --network apps_default \
@@ -107,6 +108,34 @@ docker run -d --name mindword \
 ```
 
 > **注意**：单独 `docker run` 时需加 `--network apps_default` 加入 compose 创建的网络，否则无法通过服务名访问 postgres、redis、one-api。
+=======
+```bash
+docker-compose up -d
+```
+这将启动 PostgreSQL、Milvus、Redis 和 One-API 服务。
+
+
+# 运行（确保基础设施已启动）
+
+```bash
+  docker run -d --name mindword -p 8000:8000 -e DATABASE_URL=postgresql://postgres:postgrespwd@host.docker.internal:5433/db-default -e
+  REDIS_URL=redis://host.docker.internal:6379/0 -e MILVUS_HOST=host.docker.internal -e DEBUG=false mindword
+```
+
+或者（本地部署ollama服务，启动方式）
+```bash
+docker run -d `
+--name mindword `
+-p 8000:8000 `
+-e DATABASE_URL=postgresql://postgres:postgrespwd@host.docker.internal:5433/db-default `
+-e REDIS_URL=redis://host.docker.internal:6379/0 `
+-e MILVUS_HOST=host.docker.internal `
+-e OLLAMA_BASE_URL=http://host.docker.internal:11434 `
+-e DEBUG=false `
+mindword
+```
+
+>>>>>>> ef2698b4d41d704dcf3828acc1365558ef2c5a34
 
 #### 4. 访问
 
