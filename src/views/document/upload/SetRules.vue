@@ -7,19 +7,19 @@
     
     <div class="rules-card">
       <el-form ref="formRef" :model="form" label-position="top">
-        
+
         <div class="params-row">
           <el-form-item label="分块大小 (Chunk Size)" class="flex-item">
             <div class="slider-wrapper">
-              <el-slider 
-                v-model="form.chunkSize" 
-                :min="100" :max="2000" :step="50" 
+              <el-slider
+                v-model="form.chunkSize"
+                :min="100" :max="2000" :step="50"
                 :show-tooltip="false"
               />
               <div class="input-display">
-                <el-input-number 
-                  v-model="form.chunkSize" 
-                  :min="100" :max="2000" :step="100" 
+                <el-input-number
+                  v-model="form.chunkSize"
+                  :min="100" :max="2000" :step="100"
                   controls-position="right"
                   size="small"
                 />
@@ -28,18 +28,18 @@
             </div>
             <div class="help-text">每个文本块包含的字符数量。</div>
           </el-form-item>
-  
+
           <el-form-item label="分块重叠 (Overlap)" class="flex-item">
             <div class="slider-wrapper">
-              <el-slider 
-                v-model="form.chunkOverlap" 
-                :min="0" :max="500" :step="10" 
+              <el-slider
+                v-model="form.chunkOverlap"
+                :min="0" :max="500" :step="10"
                 :show-tooltip="false"
               />
               <div class="input-display">
-                <el-input-number 
-                  v-model="form.chunkOverlap" 
-                  :min="0" :max="500" :step="50" 
+                <el-input-number
+                  v-model="form.chunkOverlap"
+                  :min="0" :max="500" :step="50"
                   controls-position="right"
                   size="small"
                 />
@@ -49,30 +49,13 @@
              <div class="help-text">相邻分块之间的重叠字符数，防止上下文丢失。</div>
           </el-form-item>
         </div>
-        
+
         <el-divider border-style="dashed" />
 
         <el-form-item label="AI 增强能力">
           <div class="feature-cards-grid">
-            <div 
-              class="feature-card" 
-              :class="{ active: form.generateQuestions }"
-              @click="form.generateQuestions = !form.generateQuestions"
-            >
-              <div class="card-check">
-                <el-icon v-if="form.generateQuestions"><Select /></el-icon>
-              </div>
-              <div class="card-icon blue-bg">
-                <el-icon><ChatLineRound /></el-icon>
-              </div>
-              <div class="card-content">
-                <div class="card-title">Q&A 生成</div>
-                <div class="card-desc">AI 自动为文本块生成相关问题，提高检索匹配率。</div>
-              </div>
-            </div>
-
-            <div 
-              class="feature-card" 
+            <div
+              class="feature-card"
               :class="{ active: form.vectorize }"
               @click="form.vectorize = !form.vectorize"
             >
@@ -152,7 +135,7 @@
 
 <script setup lang="ts">
 import { ref, reactive, onMounted, watch, computed } from 'vue'
-import { Document, Select, ChatLineRound, Cpu } from '@element-plus/icons-vue'
+import { Document, Select, Cpu } from '@element-plus/icons-vue'
 import type { FormInstance } from 'element-plus'
 import { ElMessage } from 'element-plus'
 
@@ -173,7 +156,6 @@ const loading = ref(false)
 const form = reactive({
   chunkSize: 500,
   chunkOverlap: 50,
-  generateQuestions: true,
   vectorize: true
 })
 
@@ -331,14 +313,15 @@ $text-secondary: #5f6368;
   gap: 32px;
   margin-bottom: 16px;
   
-  .flex-item { flex: 1; }
-  
+  .flex-item { flex: 1; min-width: 0; }
+
   .slider-wrapper {
     display: flex;
     align-items: center;
     gap: 16px;
-    
-    .el-slider { flex: 1; }
+    width: 100%;
+
+    .el-slider { flex: 1; min-width: 0; }
     .input-display {
       display: flex;
       align-items: center;

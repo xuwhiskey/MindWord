@@ -32,7 +32,7 @@
             </div>
             <div class="text-group">
               <div class="main-text">拖拽文件至此，或 <span class="highlight">点击上传</span></div>
-              <div class="sub-text">支持 PDF, Word, Excel, TXT (最大 10MB)</div>
+              <div class="sub-text">支持 PDF, Word, Excel, TXT, Markdown (最大 10MB)</div>
             </div>
           </div>
         </el-upload>
@@ -68,7 +68,30 @@ const rules = {
   ]
 }
 
+const isFileValid = (file: UploadFile): boolean => {
+  const fileName = file.name || ''
+  const isMd = fileName.toLowerCase().endsWith('.md')
+  const isValidType = isMd || ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/plain', 'text/markdown'].includes(file.raw?.type || '')
+  const isLt10M = (file.size || 0) / 1024 / 1024 < 10
+  if (!isValidType) {
+    ElMessage.error(`文件 "${fileName}" 格式不支持，仅支持 PDF, Word, Excel, TXT, Markdown`)
+    return false
+  }
+  if (!isLt10M) {
+    ElMessage.error(`文件 "${fileName}" 超过 10MB 限制`)
+    return false
+  }
+  return true
+}
+
 const handleFileChange = (file: UploadFile, files: UploadFiles) => {
+  if (!isFileValid(file)) {
+    const filtered = files.filter(f => f.uid !== file.uid)
+    fileList.value = filtered
+    form.files = filtered
+    emit('files-changed', filtered)
+    return
+  }
   fileList.value = files
   form.files = files
   emit('files-changed', files)
@@ -80,7 +103,9 @@ const handleFileRemove = (file: UploadFile, files: UploadFiles) => {
 }
 
 const beforeUpload = (file: UploadFile) => {
-  const isValidType = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/plain'].includes(file.raw?.type || '')
+  const fileName = (file as any).name || ''
+  const isMd = fileName.toLowerCase().endsWith('.md')
+  const isValidType = isMd || ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/plain', 'text/markdown'].includes(file.raw?.type || '')
   const isLt10M = (file.size || 0) / 1024 / 1024 < 10
 
   if (!isValidType) {

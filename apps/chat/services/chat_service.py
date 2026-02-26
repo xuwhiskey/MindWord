@@ -6,6 +6,14 @@ from typing import Optional, List, Dict, Any, Tuple
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, func, desc
 
+
+def _safe_uuid(value: str) -> uuid.UUID:
+    """安全地将字符串转为 UUID。如果不是合法 UUID，则基于字符串生成确定性 UUID。"""
+    try:
+        return uuid.UUID(value)
+    except (ValueError, AttributeError):
+        return uuid.uuid5(uuid.NAMESPACE_URL, str(value))
+
 from apps.chat.models.chat import (
     ChatSession, ChatMessage, ChatConfig,
     ChatSessionCreate, ChatSessionUpdate, ChatSessionResponse,
@@ -86,7 +94,7 @@ class ChatService:
         new_id = uuid.uuid4()
         session = ChatSession(
             id=new_id,
-            user_id=uuid.UUID(user_id),
+            user_id=_safe_uuid(user_id),
             name=session_data.name or "新对话",
             knowledge_id=uuid.UUID(session_data.knowledge_id) if session_data.knowledge_id else None,
             model_provider=session_data.model_provider,
@@ -131,7 +139,7 @@ class ChatService:
 
             # 2. User ID 预处理
             if isinstance(user_id, str):
-                u_uid = uuid.UUID(user_id)
+                u_uid = _safe_uuid(user_id)
             else:
                 u_uid = user_id
 
@@ -158,7 +166,7 @@ class ChatService:
         """获取聊天会话列表"""
         result = await self.db.execute(
             select(ChatSession)
-            .where(ChatSession.user_id == uuid.UUID(user_id))
+            .where(ChatSession.user_id == _safe_uuid(user_id))
             .where(ChatSession.is_active == True)
             .order_by(ChatSession.update_time.desc())
             .offset(skip)
@@ -1296,28 +1304,31 @@ class ChatService:
         """获取用户的历史对话列表"""
         try:
             skip = (current_page - 1) * page_size
-            
+
             count_result = await self.db.execute(
                 select(func.count(ChatSession.id))
-                .where(ChatSession.user_id == uuid.UUID(user_id))
+                .where(ChatSession.user_id == _safe_uuid(user_id))
                 .where(ChatSession.is_active == True)
             )
-            total = count_result.scalar()
-            
+            total = count_result.scalar() or 0
+
             sessions = await self.list_sessions(user_id, skip, page_size)
-            
+
             record_list = []
             for s in sessions:
-                record_list.append(s.model_dump() if hasattr(s, 'model_dump') else s.dict())
+                record_list.append(s.model_dump(mode='json') if hasattr(s, 'model_dump') else s.dict())
 
             return {
-                "records": record_list, 
+                "records": record_list,
                 "total": total,
                 "current_page": current_page,
                 "page_size": page_size,
                 "total_pages": (total + page_size - 1) // page_size if page_size > 0 else 0
             }
         except Exception as e:
+            print(f"❌ 获取历史对话失败: {e}")
+            import traceback
+            traceback.print_exc()
             raise Exception(f"获取历史对话失败: {str(e)}")
 
     async def delete_historical_conversation(self, chat_id: str, user_id: str) -> Dict[str, Any]:
@@ -1348,7 +1359,7 @@ class ChatService:
         """清空用户的所有历史对话 (软删除)"""
         try:
             stmt = update(ChatSession).where(
-                ChatSession.user_id == uuid.UUID(user_id)
+                ChatSession.user_id == _safe_uuid(user_id)
             ).where(
                 ChatSession.is_active == True
             ).values(
@@ -1372,14 +1383,14 @@ class ChatService:
         """获取或创建用户聊天配置"""
         result = await self.db.execute(
             select(ChatConfig)
-            .where(ChatConfig.user_id == uuid.UUID(user_id))
+            .where(ChatConfig.user_id == _safe_uuid(user_id))
         )
         config = result.scalar_one_or_none()
         
         if not config:
             config = ChatConfig(
                 id=uuid.uuid4(),
-                user_id=uuid.UUID(user_id),
+                user_id=_safe_uuid(user_id),
                 default_model_provider="oneapi",
                 default_model_name="gpt-3.5-turbo",
                 max_tokens=2048,
@@ -1415,7 +1426,7 @@ class ChatService:
             
             await self.db.execute(
                 update(ChatConfig)
-                .where(ChatConfig.user_id == uuid.UUID(user_id))
+                .where(ChatConfig.user_id == _safe_uuid(user_id))
                 .values(**update_data, update_time=datetime.utcnow())
             )
             await self.db.commit()

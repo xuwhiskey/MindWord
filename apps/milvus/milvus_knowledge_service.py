@@ -30,7 +30,8 @@ class MilvusKnowledgeService:
     def connect(self):
         """连接到Milvus"""
         try:
-            host = os.environ.get("MILVUS_HOST", "localhost")
+            from apps.common.oneapi_config import get_default_milvus_host
+            host = os.environ.get("MILVUS_HOST", get_default_milvus_host())
             port = os.environ.get("MILVUS_PORT", "19530")
             connections.connect(alias="default", host=host, port=port)
             print(f"✅ 成功连接到Milvus数据库: {self.db_name}")

@@ -25,6 +25,7 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     username: Optional[str] = None
     user_id: Optional[str] = None
+    access_token: Optional[str] = None
 
 
 class User(BaseModel):
@@ -33,6 +34,7 @@ class User(BaseModel):
     email: Optional[str] = None
     role: str
     is_active: bool = True
+    access_token: Optional[str] = None  # 聊天匿名用户的 access_token
 
 
 def init_jwt():
@@ -69,9 +71,10 @@ def verify_token(token: str) -> Optional[TokenData]:
         payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
         username: str = payload.get("sub")
         user_id: str = payload.get("user_id")
+        access_token: str = payload.get("access_token")
         if username is None:
             return None
-        token_data = TokenData(username=username, user_id=user_id)
+        token_data = TokenData(username=username, user_id=user_id, access_token=access_token)
         return token_data
     except JWTError:
         return None
@@ -97,18 +100,32 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     token_data = verify_token(credentials.credentials)
     if token_data is None:
         raise credentials_exception
-    
-    # 这里应该从数据库获取用户信息
-    # 暂时返回模拟用户
+
+    # 验证 user_id 是否为合法 UUID
+    import uuid as _uuid
+    _user_id = token_data.user_id or ""
+    _access_token = token_data.access_token
+
+    # 兼容旧 token：user_id 字段存的是 "demo-token-xxx" 而非真实 UUID
+    if not _access_token and _user_id.startswith("demo-token-"):
+        _access_token = _user_id
+
+    try:
+        _uuid.UUID(_user_id)
+        valid_user_id = _user_id
+    except (ValueError, AttributeError):
+        valid_user_id = "00000000-0000-0000-0000-000000000001"
+
     user = User(
-        id=token_data.user_id or "1",
+        id=valid_user_id,
         username=token_data.username or "admin",
-        role="admin"
+        role="admin",
+        access_token=_access_token
     )
-    
+
     if not user.is_active:
         raise HTTPException(status_code=400, detail="Inactive user")
-    
+
     return user
 
 
@@ -117,9 +134,9 @@ async def get_current_user_optional(request: Request) -> Optional[User]:
     auth_header = request.headers.get("Authorization")
     if not auth_header or not auth_header.startswith("Bearer "):
         return None
-    
+
     token = auth_header[7:]  # 去掉 "Bearer " 前缀
-    
+
     # 开发环境下的模拟token处理
     if token == "dev-token":
         return User(
@@ -128,15 +145,15 @@ async def get_current_user_optional(request: Request) -> Optional[User]:
             role="admin",
             is_active=True
         )
-    
+
     token_data = verify_token(token)
     if token_data is None:
         return None
-    
+
     # 这里应该从数据库获取用户信息
     # 暂时返回模拟用户
     user = User(
-        id=token_data.user_id or "1",
+        id=token_data.user_id or "00000000-0000-0000-0000-000000000001",
         username=token_data.username or "admin",
         role="admin"
     )

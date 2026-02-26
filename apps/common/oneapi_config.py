@@ -27,6 +27,13 @@ def get_default_ollama_url() -> str:
     return "http://localhost:11434"
 
 
+def get_default_milvus_host() -> str:
+    """根据运行环境返回 Milvus 默认主机名"""
+    if is_running_in_docker():
+        return "milvus"
+    return "localhost"
+
+
 # 配置文件路径：项目根目录下的 config/oneapi_config.json
 def _config_path() -> Path:
     base = Path(__file__).resolve().parent.parent.parent  # apps/common -> 项目根

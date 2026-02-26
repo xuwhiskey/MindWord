@@ -57,8 +57,10 @@ async def chat_user_login(
                     status_code=status.HTTP_404_NOT_FOUND,
                     detail="应用不存在",
                 )
-            # 签发 JWT，供后续请求携带；user_id 使用 access_token 以便区分不同应用
-            token_data = {"sub": "anonymous", "user_id": access_token}
+            # 签发 JWT，供后续请求携带
+            # user_id 使用应用创建者的 user_id，确保是有效 UUID
+            app_user_id = str(application.get("user_id", "")) if isinstance(application, dict) else str(getattr(application, "user_id", ""))
+            token_data = {"sub": "anonymous", "user_id": app_user_id, "access_token": access_token}
             token = create_access_token(token_data, expires_delta=timedelta(days=7))
             return success_response(data={"token": token})
         # 密码登录：可在此接入对话用户校验（username 可为 access_token 或真实用户名）
@@ -71,7 +73,8 @@ async def chat_user_login(
                 application_service = ApplicationService(db)
                 application = await application_service.get_application_by_id(application_id)
                 if application:
-                    token_data = {"sub": body.username or "user", "user_id": access_token}
+                    app_user_id = str(application.get("user_id", "")) if isinstance(application, dict) else str(getattr(application, "user_id", ""))
+                    token_data = {"sub": body.username or "user", "user_id": app_user_id, "access_token": access_token}
                     token = create_access_token(token_data, expires_delta=timedelta(days=7))
                     return success_response(data={"token": token})
         raise HTTPException(

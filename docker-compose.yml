@@ -16,6 +16,8 @@ services:
       - DB_NAME=db-default
       - REDIS_URL=redis://redis:6379/0
       - ONE_API_BASE_URL=http://one-api:3000
+      - MILVUS_HOST=milvus
+      - MILVUS_PORT=19530
       - RUNNING_IN_DOCKER=1
       - USE_MOCK_DATABASE=false
       - API_HOST=0.0.0.0
@@ -27,6 +29,7 @@ services:
     depends_on:
       - postgres
       - redis
+      - milvus
       - one-api
     restart: unless-stopped
 

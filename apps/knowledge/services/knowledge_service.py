@@ -3642,10 +3642,10 @@ class KnowledgeService:
             file_extension = os.path.splitext(filename)[1].lower()
             print(f"🔍 解析文档: 文件名={filename}, 扩展名={file_extension}, 内容类型={content_type}")
             
-            if file_extension == '.txt':
-                print(f"📄 解析TXT文件...")
+            if file_extension in ['.txt', '.md']:
+                print(f"📄 解析{file_extension.upper()}文件...")
                 result = self._parse_txt_from_content(file_content)
-                print(f"✅ TXT文件解析完成，内容长度: {len(result) if result else 0}")
+                print(f"✅ {file_extension.upper()}文件解析完成，内容长度: {len(result) if result else 0}")
                 return result
             elif file_extension == '.pdf':
                 print(f"📄 解析PDF文件...")
@@ -3687,7 +3687,7 @@ class KnowledgeService:
             import os
             file_extension = os.path.splitext(file.filename)[1].lower()
             
-            if file_extension == '.txt':
+            if file_extension in ['.txt', '.md']:
                 return await self._parse_txt(file)
             elif file_extension == '.pdf':
                 return await self._parse_pdf(file)

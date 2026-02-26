@@ -355,7 +355,6 @@ async function submit() {
         
         formData.append('chunk_size', rules.chunkSize.toString())
         formData.append('chunk_overlap', rules.chunkOverlap.toString())
-        formData.append('generate_questions', rules.generateQuestions.toString())
         formData.append('vectorize', rules.vectorize.toString())
         
         // 调用API上传文档
@@ -365,7 +364,6 @@ async function submit() {
           knowledgeId: id,
           chunkSize: rules.chunkSize,
           chunkOverlap: rules.chunkOverlap,
-          generateQuestions: rules.generateQuestions,
           vectorize: rules.vectorize
         })
         

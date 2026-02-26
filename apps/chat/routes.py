@@ -23,6 +23,52 @@ from apps.knowledge.services.global_redis import redis_queue_manager, ensure_red
 
 router = APIRouter(prefix="/chat", tags=["聊天"])
 
+# 匿名用户占位 UUID —— 当 JWT 中没有有效 user_id 时的回退值
+_PLACEHOLDER_UID = "00000000-0000-0000-0000-000000000001"
+
+
+async def get_chat_user(
+    current_user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_async_db),
+) -> User:
+    """
+    聊天路由专用认证依赖。
+    如果 JWT 里的 user_id 是占位 UUID（旧 token / 解析失败），
+    则通过 access_token 反查应用创建者的真实 user_id。
+    """
+    if current_user.id != _PLACEHOLDER_UID:
+        return current_user
+
+    access_token = current_user.access_token or ""
+    print(f"🔍 get_chat_user: id={current_user.id}, access_token={access_token!r}")
+    if access_token.startswith("demo-token-"):
+        application_id = access_token[len("demo-token-"):].strip()
+        if application_id:
+            try:
+                from apps.application.services.application_service import ApplicationService
+                app_service = ApplicationService(db)
+                application = await app_service.get_application_by_id(application_id)
+                if application:
+                    app_user_id = (
+                        str(application.get("user_id", ""))
+                        if isinstance(application, dict)
+                        else str(getattr(application, "user_id", ""))
+                    )
+                    if app_user_id and app_user_id != "None":
+                        print(f"🔄 匿名用户 user_id 已解析: {_PLACEHOLDER_UID} -> {app_user_id}")
+                        return User(
+                            id=app_user_id,
+                            username=current_user.username,
+                            role=current_user.role,
+                            is_active=current_user.is_active,
+                            access_token=current_user.access_token,
+                        )
+            except Exception as e:
+                print(f"⚠️ 解析匿名用户 user_id 失败: {e}")
+
+    return current_user
+
+
 # 聊天功能使用的Redis连接确保函数
 async def ensure_chat_redis_connection():
     """确保聊天功能的Redis连接"""
@@ -31,7 +77,7 @@ async def ensure_chat_redis_connection():
 @router.post("/")
 async def chat(
     chat_request: ChatRequest,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """聊天接口（非流式）"""
@@ -56,7 +102,7 @@ async def chat(
 @router.post("/stream")
 async def stream_chat(
     chat_request: ChatRequest,
-    current_user: User = Depends(get_current_active_user)
+    current_user: User = Depends(get_chat_user)
     # 注意：这里去掉了 db 依赖，改为在内部手动创建
 ):
     """流式聊天接口。若请求带 application_id，则绑定应用知识库做 RAG 召回并流式返回。"""
@@ -197,7 +243,7 @@ async def auth_profile(
 @router.get("/application/profile")
 async def application_profile(
     application_id: str,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """应用配置信息"""
@@ -209,7 +255,7 @@ async def application_profile(
 @router.get("/chat_message/{chat_id}")
 async def get_chat_message(
     chat_id: str,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取聊天消息"""
@@ -244,7 +290,7 @@ async def get_captcha(
 async def application_chat_completions(
     application_id: str,
     chat_request: ChatRequest,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """应用聊天完成接口"""
@@ -260,7 +306,7 @@ async def vote_chat_record(
     chat_id: str,
     chat_record_id: str,
     vote_data: dict,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """投票聊天记录"""
@@ -277,7 +323,7 @@ async def vote_chat_record(
 async def get_historical_conversation(
     current_page: int = 1,
     page_size: int = 30,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取历史对话列表"""
@@ -294,7 +340,7 @@ async def get_historical_conversation(
 
 @router.delete("/historical_conversation/clear")
 async def clear_historical_conversation(
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """清空历史对话"""
@@ -310,7 +356,7 @@ async def clear_historical_conversation(
 @router.delete("/historical_conversation/{chat_id}")
 async def delete_historical_conversation(
     chat_id: str,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """删除历史对话"""
@@ -329,7 +375,7 @@ async def get_historical_conversation_record(
     chat_id: str,
     current_page: int = 1,
     page_size: int = 30,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取某个会话内的详细消息记录"""
@@ -351,7 +397,7 @@ async def get_historical_conversation_record(
 async def get_chat_sessions(
     skip: int = 0,
     limit: int = 100,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取聊天会话列表"""
@@ -365,21 +411,25 @@ async def get_chat_sessions(
 @router.post("/sessions")
 async def create_chat_session(
     session_data: ChatSessionCreate,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """创建聊天会话"""
     try:
+        print(f"📌 创建会话 - current_user.id={current_user.id}, username={current_user.username}")
         chat_service = ChatService(db)
         session = await chat_service.create_session(session_data, str(current_user.id))
         return success_response(data=session)
     except Exception as e:
+        print(f"❌ 创建聊天会话失败: {e}")
+        import traceback
+        traceback.print_exc()
         raise HTTPException(status_code=400, detail=str(e))
 
 @router.get("/sessions/{session_id}")
 async def get_chat_session(
     session_id: str,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取聊天会话详情"""
@@ -412,7 +462,7 @@ async def get_chat_session(
 async def update_chat_session(
     session_id: str,
     session_data: ChatSessionUpdate,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """更新聊天会话"""
@@ -430,7 +480,7 @@ async def update_chat_session(
 @router.delete("/sessions/{session_id}")
 async def delete_chat_session(
     session_id: str,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """删除聊天会话"""
@@ -450,7 +500,7 @@ async def get_chat_messages(
     session_id: str,
     skip: int = 0,
     limit: int = 100,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取聊天消息列表"""
@@ -463,7 +513,7 @@ async def get_chat_messages(
 
 @router.get("/config")
 async def get_chat_config(
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """获取聊天配置"""
@@ -477,7 +527,7 @@ async def get_chat_config(
 @router.put("/config")
 async def update_chat_config(
     config_data: ChatConfigUpdate,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """更新聊天配置"""
@@ -491,7 +541,7 @@ async def update_chat_config(
 @router.get("/models")
 async def get_available_models(
     provider: str = "openai",
-    current_user: User = Depends(get_current_active_user)
+    current_user: User = Depends(get_chat_user)
 ):
     """获取可用的模型列表"""
     try:
@@ -507,7 +557,7 @@ async def debug_chat(
     chat_id: str,
     chat_data: dict,
     request: Request,
-    current_user: User = Depends(get_current_active_user),
+    current_user: User = Depends(get_chat_user),
     db: AsyncSession = Depends(get_async_db)
 ):
     """[DEBUG版] 调试聊天接口 - 修复多轮对话分裂"""

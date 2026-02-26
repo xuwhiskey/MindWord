@@ -98,11 +98,20 @@ router.beforeEach(
         }
       }
     } else {
-      try {
-        await chatUser.anonymousAuthentication()
-      } catch (e: any) {
-        next()
-        return
+      // 无需认证的应用 —— 优先复用管理员 token，避免创建匿名用户
+      const { login } = useStore()
+      const adminToken = login.getToken()
+      if (adminToken) {
+        // 管理员已登录，直接使用管理员身份进入聊天
+        chatUser.setToken(adminToken)
+      } else {
+        // 外部访客，走匿名认证
+        try {
+          await chatUser.anonymousAuthentication()
+        } catch (e: any) {
+          next()
+          return
+        }
       }
     }
     if (!chatUser.application) {
