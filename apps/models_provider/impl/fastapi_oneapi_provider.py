@@ -18,9 +18,9 @@ class OneAPIModelCredential(BaseModelCredential):
                  raise_exception=True):
         """验证认证信息：有 api_key 或系统配置即可"""
         try:
-            from apps.common.oneapi_config import get_config as get_oneapi_config
+            from apps.common.oneapi_config import get_config as get_oneapi_config, get_default_oneapi_url
             c = get_oneapi_config()
-            base_url = (model or {}).get("base_url") or c.get("base_url") or "http://localhost:3005"
+            base_url = (model or {}).get("base_url") or c.get("base_url") or get_default_oneapi_url()
             api_key = (model or {}).get("api_key") or c.get("api_key") or ""
             if not api_key and raise_exception:
                 raise Exception("请配置 One-API API Key（系统设置或模型凭据）")
@@ -150,9 +150,9 @@ class FastAPIOneAPIModelProvider(IModelProvider):
     def get_model_list(self, model_type):
         """从 One-API /v1/models 拉取模型列表（可选）"""
         try:
-            from apps.common.oneapi_config import get_config as get_oneapi_config
+            from apps.common.oneapi_config import get_config as get_oneapi_config, get_default_oneapi_url
             c = get_oneapi_config()
-            base_url = (c.get("base_url") or "http://localhost:3005").rstrip("/")
+            base_url = (c.get("base_url") or get_default_oneapi_url()).rstrip("/")
             api_key = c.get("api_key") or ""
             if not api_key:
                 return self.get_model_info_manage().get_model_list_by_model_type(model_type)

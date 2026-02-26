@@ -1929,7 +1929,8 @@ class KnowledgeService:
             import json
             
             # 获取Ollama服务地址
-            ollama_base_url = os.getenv('OLLAMA_API_URL', 'http://localhost:11434')
+            from apps.common.oneapi_config import get_default_ollama_url
+            ollama_base_url = os.getenv('OLLAMA_API_URL', get_default_ollama_url())
             
             print(f"🔢 调用Ollama向量化服务: {model}")
             print(f"🌐 Ollama服务地址: {ollama_base_url}")

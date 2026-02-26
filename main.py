@@ -90,19 +90,19 @@ logger = setup_logging()
 logging.getLogger("watchfiles.main").setLevel(logging.WARNING)
 # ====================================================
 
-# 强制设置环境变量
+# 设置环境变量默认值（不会覆盖 docker-compose 等外部传入的环境变量）
 os.environ.setdefault("DEBUG", "true")
-os.environ["SECRET_KEY"] = "test-secret-key"
-os.environ["DATABASE_URL"] = "postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default"
-os.environ["DB_HOST"] = "127.0.0.1"
-os.environ["DB_PORT"] = "5433"
-os.environ["DB_USER"] = "postgres"
-os.environ["DB_PASSWORD"] = "postgrespwd"
-os.environ["DB_NAME"] = "db-default"
-os.environ["USE_MOCK_DATABASE"] = "false"
-os.environ["REDIS_URL"] = "redis://localhost:6379/0"
-os.environ["API_HOST"] = "0.0.0.0"
-os.environ["API_PORT"] = "8000"
+os.environ.setdefault("SECRET_KEY", "test-secret-key")
+os.environ.setdefault("DATABASE_URL", "postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default")
+os.environ.setdefault("DB_HOST", "127.0.0.1")
+os.environ.setdefault("DB_PORT", "5433")
+os.environ.setdefault("DB_USER", "postgres")
+os.environ.setdefault("DB_PASSWORD", "postgrespwd")
+os.environ.setdefault("DB_NAME", "db-default")
+os.environ.setdefault("USE_MOCK_DATABASE", "false")
+os.environ.setdefault("REDIS_URL", "redis://localhost:6379/0")
+os.environ.setdefault("API_HOST", "0.0.0.0")
+os.environ.setdefault("API_PORT", "8000")
 
 # 确保数据库连接可用
 logger.info("🔍 检查数据库连接配置...")
@@ -462,12 +462,25 @@ app.include_router(oss_router, prefix="/chat/api", tags=["聊天文件存储"])
 # 聊天端用户认证
 app.include_router(chat_user_router, prefix="/chat/api", tags=["聊天用户"])
 
-# ==================== 前端静态文件 ====================
+# ==================== 前端静态文件（SPA 路由回退） ====================
 import os as _os
+
+
+class SPAStaticFiles(StaticFiles):
+    """支持 SPA 路由回退的静态文件服务：未匹配到文件时返回 index.html"""
+
+    async def get_response(self, path: str, scope):
+        try:
+            return await super().get_response(path, scope)
+        except Exception:
+            # SPA fallback: 所有未匹配的路径都返回 index.html，由前端路由处理
+            return await super().get_response("index.html", scope)
+
+
 if _os.path.isdir("ui/dist/admin"):
-    app.mount("/admin", StaticFiles(directory="ui/dist/admin", html=True), name="admin-static")
+    app.mount("/admin", SPAStaticFiles(directory="ui/dist/admin", html=True), name="admin-static")
 if _os.path.isdir("ui/dist/chat"):
-    app.mount("/chat", StaticFiles(directory="ui/dist/chat", html=True), name="chat-static")
+    app.mount("/chat", SPAStaticFiles(directory="ui/dist/chat", html=True), name="chat-static")
 
 
 # ==================== 启动代码 ====================

@@ -80,9 +80,9 @@ class Settings(BaseSettings):
     
     # One-API 统一模型网关配置（除 Ollama 外的模型均通过 One-API 调用）
     one_api_base_url: str = Field(
-        default="http://localhost:3005",
+        default="http://one-api:3000",
         env="ONE_API_BASE_URL",
-        description="One-API 服务地址，如 http://localhost:3005"
+        description="One-API 服务地址，Docker 内默认 http://one-api:3000，本地开发用 http://localhost:3005"
     )
     one_api_api_key: str = Field(
         default="",

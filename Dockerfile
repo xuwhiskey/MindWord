@@ -24,11 +24,12 @@
     # ---- Stage 2: 生产镜像 ----
     FROM docker.m.daocloud.io/library/python:3.10-slim
     
-    # 系统依赖（psycopg2、python-magic 等需要）
+    # 系统依赖（psycopg2、python-magic、验证码字体等）
     RUN apt-get update && apt-get install -y --no-install-recommends \
         libpq-dev \
         libmagic1 \
         curl \
+        fonts-dejavu-core \
         && rm -rf /var/lib/apt/lists/*
     
     WORKDIR /app

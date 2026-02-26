@@ -103,7 +103,8 @@ class AIModelService:
         """通过 One-API 聊天完成（需配置 ONE_API_BASE_URL / ONE_API_API_KEY 或使用模型ID）"""
         from apps.common.oneapi_config import get_config as get_oneapi_config
         c = get_oneapi_config()
-        base_url = c.get("base_url") or "http://localhost:3005"
+        from apps.common.oneapi_config import get_default_oneapi_url
+        base_url = c.get("base_url") or get_default_oneapi_url()
         api_key = c.get("api_key") or ""
         if not api_key:
             raise ValueError("请配置 ONE_API_API_KEY 或使用已配置的模型ID")
@@ -336,7 +337,8 @@ class AIModelService:
             messages = self._normalize_messages_for_ollama(message_or_messages)
             
             # 获取Ollama服务地址：环境变量 OLLAMA_API_URL 优先
-            base_url = os.getenv("OLLAMA_API_URL", "http://localhost:11434").rstrip("/")
+            from apps.common.oneapi_config import get_default_ollama_url
+            base_url = os.getenv("OLLAMA_API_URL", get_default_ollama_url()).rstrip("/")
             credentials = model.get("credential", {})
             if isinstance(credentials, dict) and credentials.get("base_url"):
                 base_url = (credentials.get("base_url") or base_url).rstrip("/")

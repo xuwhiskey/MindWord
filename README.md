@@ -28,25 +28,24 @@
 
 - Python 3.10+
 - Node.js 18+
-- PostgreSQL 15
-- Redis 7
-- Milvus 2.3
+- Docker & Docker Compose
 
-### 1. 启动基础设施
+### 方式一：本地开发（推荐开发调试时使用）
+
+本地运行应用代码，仅用 Docker 启动基础设施（数据库、缓存等）。
+
+#### 1. 启动基础设施
 
 ```bash
-docker-compose up -d
+# 只启动 PostgreSQL、Milvus、Redis、One-API（不含 MindWord 应用）
+docker-compose up -d postgres milvus redis one-api
 ```
 
-这将启动 PostgreSQL、Milvus、Redis 和 One-API 服务。
-
-### 2. 后端
+#### 2. 启动后端
 
 ```bash
 # 安装依赖
 pip install -r requirements.txt
-
-# 配置环境变量（按需修改 .env 或 main.py 中的环境变量）
 
 # 启动 API 服务
 python main.py
@@ -55,49 +54,66 @@ python main.py
 python start_worker.py --mode pool --workers 2
 ```
 
-### 3. 前端
+> 本地启动时默认连接 `localhost:5433`（PostgreSQL）、`localhost:6379`（Redis）、`localhost:3005`（One-API），无需额外配置。
+
+#### 3. 启动前端（可选，开发模式）
 
 ```bash
-# 安装依赖
 npm install
-
-# 开发模式
 npm run dev
-
-# 构建
-npm run build
 ```
 
-### 4. 访问
+#### 4. 访问
 
+- 管理后台：http://localhost:5173/admin（前端开发模式）
+- 聊天页面：http://localhost:5173/chat（前端开发模式）
 - API 文档：http://localhost:8000/docs
-- 管理后台：http://localhost:5173（开发模式）
-- 聊天端：http://localhost:5173/chat（开发模式）
 
 ---
 
-## Docker 部署
+### 方式二：Docker 一键部署（推荐生产环境使用）
 
+所有服务（含 MindWord 应用）全部通过 Docker 运行。
 
+#### 1. 构建并启动全部服务
+
+```bash
+docker-compose up -d --build
+```
+
+#### 2. 仅重建应用（基础设施已在运行时）
+
+```bash
+docker-compose up -d --build mindword
+```
+
+#### 3. 单独构建镜像
 
 ```bash
 # 构建镜像
 docker build -t mindword .
 
-```bash
-docker-compose up -d
+# 运行（需先启动基础设施：docker-compose up -d postgres milvus redis one-api）
+docker run -d --name mindword \
+  --network apps_default \
+  -p 8000:8000 \
+  -e DATABASE_URL=postgresql://postgres:postgrespwd@postgres:5432/db-default \
+  -e REDIS_URL=redis://redis:6379/0 \
+  -e ONE_API_BASE_URL=http://one-api:3000 \
+  -e RUNNING_IN_DOCKER=1 \
+  -e USE_MOCK_DATABASE=false \
+  -e DEBUG=false \
+  mindword
 ```
-这将启动 PostgreSQL、Milvus、Redis 和 One-API 服务。
 
+> **注意**：单独 `docker run` 时需加 `--network apps_default` 加入 compose 创建的网络，否则无法通过服务名访问 postgres、redis、one-api。
 
-# 运行（确保基础设施已启动）
-  docker run -d --name mindword -p 8000:8000 -e DATABASE_URL=postgresql://postgres:postgrespwd@host.docker.internal:5433/db-default -e
-  REDIS_URL=redis://host.docker.internal:6379/0 -e MILVUS_HOST=host.docker.internal -e DEBUG=false mindword
-```
+#### 4. 访问
 
-
----
- http://localhost:8000/admin 是管理后台页面，http://localhost:8000/chat 是聊天页面
+- 管理后台：http://localhost:8000/admin
+- 聊天页面：http://localhost:8000/chat
+- API 文档：http://localhost:8000/docs
+- 默认账号：`admin` / `admin`
 
 
 

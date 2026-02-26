@@ -48,7 +48,7 @@
                 <img
                   :src="identifyCode"
                   alt=""
-                  style="height: 46px; min-width: 120px;"
+                  style="height: 48px; min-width: 140px;"
                   class="ml-8 cursor border border-r-6"
                   @click="makeCode"
                 />

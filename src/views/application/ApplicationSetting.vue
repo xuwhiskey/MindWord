@@ -868,13 +868,13 @@ $border-light: rgba(0,0,0,0.04);
     display: grid;
     grid-template-columns: 1fr 480px;
     gap: 24px;
-    height: calc(100vh - 100px);
+    height: calc(100vh - 130px);
     overflow: hidden;
 
     .left-panel {
       height: 100%;
       overflow: hidden;
-      
+
       :deep(.el-scrollbar__view) {
         padding-bottom: 40px; // 底部留白
       }
@@ -883,7 +883,8 @@ $border-light: rgba(0,0,0,0.04);
     .right-panel {
       height: 100%;
       padding-bottom: 0;
-      
+      overflow: hidden;
+
       .preview-card {
         background: #fff;
         border-radius: $radius-lg;
@@ -902,8 +903,9 @@ $border-light: rgba(0,0,0,0.04);
           display: flex;
           align-items: center;
           gap: 8px;
+          flex-shrink: 0;
           color: $text-main;
-          
+
           .dot {
             width: 8px;
             height: 8px;
@@ -917,7 +919,7 @@ $border-light: rgba(0,0,0,0.04);
           flex: 1;
           min-height: 0; // 关键: 允许flex子元素正确收缩
           background: #F8F9FA; // 聊天背景略灰
-          overflow: hidden;
+          overflow: auto;
           position: relative;
         }
       }

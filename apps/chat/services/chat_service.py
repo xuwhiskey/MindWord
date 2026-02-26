@@ -1308,7 +1308,7 @@ class ChatService:
             
             record_list = []
             for s in sessions:
-                record_list.append(s.dict())
+                record_list.append(s.model_dump() if hasattr(s, 'model_dump') else s.dict())
 
             return {
                 "records": record_list, 

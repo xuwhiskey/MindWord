@@ -1,3 +1,5 @@
 node_modules
 apps/oss/uploads/
 nul
+data/logs
+data/one-api.db

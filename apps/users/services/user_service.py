@@ -234,7 +234,7 @@ class UserService:
         print(f"🔍 验证验证码: {captcha}")
         if not await self.verify_captcha(captcha):
             print("❌ 验证码验证失败")
-            raise ValueError("Invalid captcha")
+            raise ValueError("验证码错误")
         
         print("✅ 验证码验证通过")
         
@@ -242,7 +242,7 @@ class UserService:
         user_info = await self.authenticate_user(username, password)
         if not user_info:
             print(f"❌ 用户验证失败: {username}")
-            raise ValueError("Invalid username or password")
+            raise ValueError("用户名或密码错误")
         
         print(f"✅ 用户验证成功: {username}")
         
@@ -287,16 +287,34 @@ class UserService:
             chars = ''.join(random.choices(string.ascii_letters + string.digits, k=4))
             
             # 画布设置
-            width, height = 120, 40
+            width, height = 160, 60
             background_color = (255, 255, 255)
             image = Image.new('RGB', (width, height), background_color)
             draw = ImageDraw.Draw(image)
-            
-            # 字体设置
-            try:
-                font = ImageFont.truetype("arial.ttf", 24)
-            except:
-                font = ImageFont.load_default()
+
+            # 字体设置 - 按优先级尝试多种字体
+            font = None
+            font_size = 36
+            font_candidates = [
+                "arial.ttf",
+                "Arial.ttf",
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+                "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
+            ]
+            for font_path in font_candidates:
+                try:
+                    font = ImageFont.truetype(font_path, font_size)
+                    break
+                except (IOError, OSError):
+                    continue
+            if font is None:
+                # Pillow >= 10.1 支持 load_default(size=)
+                try:
+                    font = ImageFont.load_default(size=font_size)
+                except TypeError:
+                    font = ImageFont.load_default()
             
             # 计算文字位置
             bbox = draw.textbbox((0, 0), chars, font=font)

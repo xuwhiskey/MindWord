@@ -1,4 +1,4 @@
 {
-  "base_url": "http://localhost:3005",
+  "base_url": "http://one-api:3000",
   "api_key": ""
 }

@@ -90,7 +90,8 @@ async def call_ollama_model(model_name: str, messages, credentials: dict, model_
         messages = _normalize_ollama_messages(messages)
         
         # 获取Ollama服务地址：环境变量 OLLAMA_API_URL 优先，其次凭据中的 base_url，最后默认
-        base_url = os.getenv("OLLAMA_API_URL", "http://localhost:11434").rstrip("/")
+        from apps.common.oneapi_config import get_default_ollama_url
+        base_url = os.getenv("OLLAMA_API_URL", get_default_ollama_url()).rstrip("/")
         if isinstance(credentials, dict) and credentials.get("base_url"):
             base_url = (credentials.get("base_url") or base_url).rstrip("/")
         elif isinstance(credentials, str) and credentials.strip():
@@ -192,7 +193,8 @@ async def call_oneapi_model(model_name: str, messages, credentials: dict, model_
     try:
         from apps.common.oneapi_config import get_config as get_oneapi_config
         sys_c = get_oneapi_config()
-        base_url = (sys_c.get("base_url") or "http://localhost:3005").rstrip("/")
+        from apps.common.oneapi_config import get_default_oneapi_url
+        base_url = (sys_c.get("base_url") or get_default_oneapi_url()).rstrip("/")
         api_key = sys_c.get("api_key") or ""
         if isinstance(credentials, dict):
             if credentials.get("base_url"):
@@ -271,7 +273,8 @@ async def ollama_health_check():
     用于排查「模型测试 502」：确认后端能否访问当前配置的 Ollama 地址。
     配置优先级：环境变量 OLLAMA_API_URL > 默认 http://localhost:11434
     """
-    base_url = os.getenv("OLLAMA_API_URL", "http://localhost:11434").rstrip("/")
+    from apps.common.oneapi_config import get_default_ollama_url
+    base_url = os.getenv("OLLAMA_API_URL", get_default_ollama_url()).rstrip("/")
 
 
     try:
@@ -372,7 +375,8 @@ async def test_oneapi_connection(
     try:
         from apps.common.oneapi_config import get_config as get_oneapi_config_fn
         c = get_oneapi_config_fn()
-        base_url = (c.get("base_url") or "http://localhost:3005").rstrip("/")
+        from apps.common.oneapi_config import get_default_oneapi_url
+        base_url = (c.get("base_url") or get_default_oneapi_url()).rstrip("/")
         api_key = c.get("api_key") or ""
         if body:
             base_url = (body.get("base_url") or base_url).rstrip("/")

@@ -2,6 +2,35 @@ version: '3.8'
 
 services:
   # -----------------------------------------------------------------------------
+  # MindWord 应用服务
+  # -----------------------------------------------------------------------------
+  mindword:
+    build: .
+    container_name: mindword_app
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgrespwd@postgres:5432/db-default
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=postgrespwd
+      - DB_NAME=db-default
+      - REDIS_URL=redis://redis:6379/0
+      - ONE_API_BASE_URL=http://one-api:3000
+      - RUNNING_IN_DOCKER=1
+      - USE_MOCK_DATABASE=false
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - SECRET_KEY=test-secret-key
+      - TZ=Asia/Shanghai
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+      - one-api
+    restart: unless-stopped
+
+  # -----------------------------------------------------------------------------
   # PostgreSQL 服务 (来自片段 1 & 2)
   # -----------------------------------------------------------------------------
   postgres:

@@ -63,6 +63,10 @@ instance.interceptors.response.use(
       MsgError(err.message)
       console.error(err)
     }
+    if (err.response?.status === 400) {
+      const detail = err.response.data?.detail || err.response.data?.message || '请求错误'
+      MsgError(detail)
+    }
     if (err.response?.status === 404) {
       if (!err.response.config.url.includes('/user/login')) {
         router.push('/404 ')

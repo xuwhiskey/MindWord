@@ -7,6 +7,26 @@ import os
 from pathlib import Path
 from typing import Dict, Any
 
+
+def is_running_in_docker() -> bool:
+    """检测当前是否在 Docker 容器内运行"""
+    return os.path.exists("/.dockerenv") or os.environ.get("RUNNING_IN_DOCKER") == "1"
+
+
+def get_default_oneapi_url() -> str:
+    """根据运行环境返回 One-API 默认地址"""
+    if is_running_in_docker():
+        return "http://one-api:3000"
+    return "http://localhost:3005"
+
+
+def get_default_ollama_url() -> str:
+    """根据运行环境返回 Ollama 默认地址"""
+    if is_running_in_docker():
+        return "http://host.docker.internal:11434"
+    return "http://localhost:11434"
+
+
 # 配置文件路径：项目根目录下的 config/oneapi_config.json
 def _config_path() -> Path:
     base = Path(__file__).resolve().parent.parent.parent  # apps/common -> 项目根
@@ -15,8 +35,9 @@ def _config_path() -> Path:
 
 def get_config() -> Dict[str, str]:
     """获取 One-API 配置。先读配置文件，再以环境变量补全。"""
+    default_url = get_default_oneapi_url()
     result = {
-        "base_url": os.getenv("ONE_API_BASE_URL", "").strip() or "http://localhost:3005",
+        "base_url": os.getenv("ONE_API_BASE_URL", "").strip() or default_url,
         "api_key": os.getenv("ONE_API_API_KEY", "").strip(),
     }
     path = _config_path()

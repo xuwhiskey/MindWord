@@ -11,13 +11,14 @@ from apps.models_provider.impl.fastapi_base_provider import (
     BaseModelCredential, MindWordBaseModel
 )
 from apps.models_provider.impl.fastapi_utils import get_icon_content
+from apps.common.oneapi_config import get_default_ollama_url
 
 
 class OllamaModelCredential(BaseModelCredential):
     """Ollama模型认证类"""
-    
+
     def __init__(self):
-        self.base_url = "http://localhost:11434"  # Ollama默认端口
+        self.base_url = get_default_ollama_url()
     
     def is_valid(self, model_type: str, model_name, model: Dict[str, object], model_params, provider,
                  raise_exception=True):
@@ -104,9 +105,9 @@ class OllamaModelCredential(BaseModelCredential):
 class OllamaChatModel(MindWordBaseModel):
     """Ollama聊天模型"""
     
-    def __init__(self, model_name: str, base_url: str = "http://localhost:11434"):
+    def __init__(self, model_name: str, base_url: str = None):
         self.model_name = model_name
-        self.base_url = base_url
+        self.base_url = base_url or get_default_ollama_url()
     
     def chat(self, messages: List[Dict[str, str]], **kwargs) -> str:
         """聊天接口"""
@@ -127,16 +128,16 @@ class OllamaChatModel(MindWordBaseModel):
     @staticmethod
     def new_instance(model_type, model_name, model_credential: Dict[str, object], **model_kwargs):
         """创建新实例"""
-        base_url = model_credential.get("base_url", "http://localhost:11434")
+        base_url = model_credential.get("base_url", get_default_ollama_url())
         return OllamaChatModel(model_name, base_url)
 
 
 class OllamaEmbeddingModel(MindWordBaseModel):
     """Ollama嵌入模型"""
     
-    def __init__(self, model_name: str, base_url: str = "http://localhost:11434"):
+    def __init__(self, model_name: str, base_url: str = None):
         self.model_name = model_name
-        self.base_url = base_url
+        self.base_url = base_url or get_default_ollama_url()
     
     def embed(self, texts: List[str], **kwargs) -> List[List[float]]:
         """嵌入接口"""
@@ -165,14 +166,14 @@ class OllamaEmbeddingModel(MindWordBaseModel):
     @staticmethod
     def new_instance(model_type, model_name, model_credential: Dict[str, object], **model_kwargs):
         """创建新实例"""
-        base_url = model_credential.get("base_url", "http://localhost:11434")
+        base_url = model_credential.get("base_url", get_default_ollama_url())
         return OllamaEmbeddingModel(model_name, base_url)
 
 
 def get_available_ollama_models():
     """获取可用的Ollama模型列表"""
     try:
-        response = requests.get("http://localhost:11434/api/tags", timeout=5)
+        response = requests.get(f"{get_default_ollama_url()}/api/tags", timeout=5)
         if response.status_code == 200:
             data = response.json()
             return data.get("models", [])
