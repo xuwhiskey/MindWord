@@ -76,7 +76,7 @@ services:
   # Redis 服务 (来自片段 2)
   # -----------------------------------------------------------------------------
   redis:
-    image: redis:7-alpine
+    image: m.daocloud.io/docker.io/library/redis:7-alpine
     container_name: mindwork-redis
     ports:
       - "6379:6379"
@@ -85,19 +85,6 @@ services:
     command: redis-server --appendonly yes
     restart: unless-stopped
 
-  # -----------------------------------------------------------------------------
-  # Redis Commander 可视化管理工具 (来自片段 2)
-  # -----------------------------------------------------------------------------
-  redis-commander:
-    image: rediscommander/redis-commander:latest
-    container_name: mindwork-redis-commander
-    ports:
-      - "8081:8081"
-    environment:
-      - REDIS_HOSTS=local:redis:6379
-    depends_on:
-      - redis
-    restart: unless-stopped
 
   # -----------------------------------------------------------------------------
   # One-API 服务 (来自片段 3)

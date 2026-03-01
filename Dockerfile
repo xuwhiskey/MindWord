@@ -31,6 +31,17 @@
         curl \
         fonts-dejavu-core \
         && rm -rf /var/lib/apt/lists/*
+
+    # 系统依赖（psycopg2、python-magic、验证码字体等）  ARM64位开发板使用
+    # RUN apt-get update && apt-get install -y --no-install-recommends \
+    # gcc \
+    # build-essential \
+    # python3-dev \
+    # libpq-dev \
+    # libmagic1 \
+    # curl \
+    # fonts-dejavu-core \
+    # && rm -rf /var/lib/apt/lists/*
     
     WORKDIR /app
     
