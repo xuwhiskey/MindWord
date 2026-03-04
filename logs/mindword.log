@@ -1887,3 +1887,13 @@ WHERE chat_session.is_active = false
 2026-03-05 00:08:49,506 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
 2026-03-05 00:08:49,507 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
 2026-03-05 00:08:49,507 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
+2026-03-05 00:13:49,513 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:13:49,515 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:13:49,515 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:13:49,515 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:13:49,515 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
+2026-03-05 00:18:49,528 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:18:49,529 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:18:49,529 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:18:49,529 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:18:49,529 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
