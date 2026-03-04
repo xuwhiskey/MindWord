@@ -855,12 +855,15 @@ class ChatService:
                 reply_content = graph_result.reply_content or ""
                 refs_for_meta = getattr(graph_result, "references", None) or []
                 show_knowledge_val = getattr(graph_result, "show_knowledge", None)
-                # 发送 show_knowledge + references 元数据
+                doc_paths_val = getattr(graph_result, "document_paths", None) or []
+                # 发送 show_knowledge + references + document_paths 元数据
                 meta_event: Dict[str, Any] = {'type': 'metadata'}
                 if show_knowledge_val is not None:
                     meta_event['show_knowledge'] = show_knowledge_val
                 if refs_for_meta:
                     meta_event['references'] = refs_for_meta
+                if doc_paths_val:
+                    meta_event['document_paths'] = doc_paths_val
                 if len(meta_event) > 1:
                     try:
                         yield f"data: {json.dumps(meta_event, ensure_ascii=False)}\n\n"

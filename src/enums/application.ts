@@ -28,4 +28,5 @@ export enum WorkflowType {
   FeishuSendNode = 'feishu-send-node',
   SkillNode = 'skill-node',
   MemoryNode = 'memory-node',
+  DocumentGenerateNode = 'document-generate-node',
 }

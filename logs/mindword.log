@@ -1,0 +1,1889 @@
+2026-03-05 00:04:31,386 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:04:31,391 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:04:31,391 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:04:31,391 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:04:31,391 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
+2026-03-05 00:05:46,040 - INFO - MindWord - Shutting down...
+2026-03-05 00:05:46,041 - INFO - MindWord - 🔌 飞书WS连接已关闭
+2026-03-05 00:05:46,041 - INFO - apps.knowledge.services.resource_manager - 🛑 资源管理器停止
+2026-03-05 00:05:46,042 - INFO - MindWord - 🧹 资源管理器已关闭
+2026-03-05 00:05:46,045 - INFO - MindWord - 🔌 数据库连接已关闭
+2026-03-05 00:05:46,046 - INFO - MindWord - 🔌 Redis连接已关闭
+2026-03-05 00:06:04,576 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:06:04,577 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:06:04,577 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:06:04,578 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:06:05,317 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:06:05,318 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:06:05,318 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:06:05,318 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:06:05,726 - INFO - MindWord - Starting up MindWord API...
+2026-03-05 00:06:05,731 - INFO - MindWord - ✅ 应用组件初始化完成
+2026-03-05 00:06:05,789 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:06:05,789 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:06:05,795 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:06:05,795 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:06:05,800 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:06:05,800 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:06:05,803 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:05,807 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,808 - INFO - sqlalchemy.engine.Engine - [generated in 0.00108s] ('user', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,814 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,815 - INFO - sqlalchemy.engine.Engine - [cached since 0.008562s ago] ('application_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,817 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,818 - INFO - sqlalchemy.engine.Engine - [cached since 0.01179s ago] ('application', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,820 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,822 - INFO - sqlalchemy.engine.Engine - [cached since 0.01497s ago] ('workspace', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,824 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,824 - INFO - sqlalchemy.engine.Engine - [cached since 0.01769s ago] ('workspace_member', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,827 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,827 - INFO - sqlalchemy.engine.Engine - [cached since 0.02095s ago] ('knowledge_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,830 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,830 - INFO - sqlalchemy.engine.Engine - [cached since 0.02357s ago] ('knowledge', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,832 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,833 - INFO - sqlalchemy.engine.Engine - [cached since 0.026s ago] ('document', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,834 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,835 - INFO - sqlalchemy.engine.Engine - [cached since 0.02831s ago] ('paragraph', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,837 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,838 - INFO - sqlalchemy.engine.Engine - [cached since 0.03089s ago] ('tool_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,839 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,840 - INFO - sqlalchemy.engine.Engine - [cached since 0.03335s ago] ('tool', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,842 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,844 - INFO - sqlalchemy.engine.Engine - [cached since 0.03678s ago] ('model', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,846 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,847 - INFO - sqlalchemy.engine.Engine - [cached since 0.04002s ago] ('chat_session', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,848 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,849 - INFO - sqlalchemy.engine.Engine - [cached since 0.04252s ago] ('chat_message', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,851 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,852 - INFO - sqlalchemy.engine.Engine - [cached since 0.0449s ago] ('chat_config', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,853 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,854 - INFO - sqlalchemy.engine.Engine - [cached since 0.04739s ago] ('workflow_template', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,856 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,856 - INFO - sqlalchemy.engine.Engine - [cached since 0.0496s ago] ('model_provider', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,858 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,859 - INFO - sqlalchemy.engine.Engine - [cached since 0.05209s ago] ('model_type_info', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,861 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:06:05,862 - INFO - sqlalchemy.engine.Engine - [cached since 0.05512s ago] ('long_term_memory', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:06:05,864 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:05,869 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:05,908 - INFO - sqlalchemy.engine.Engine - SELECT "user".id, "user".email, "user".phone, "user".nick_name, "user".username, "user".password, "user".role, "user".source, "user".is_active, "user".language, "user".create_time, "user".update_time 
+FROM "user" 
+WHERE "user".username = $1::VARCHAR
+2026-03-05 00:06:05,909 - INFO - sqlalchemy.engine.Engine - [generated in 0.00121s] ('admin',)
+2026-03-05 00:06:05,914 - INFO - MindWord - ✅ 数据库初始化完成
+2026-03-05 00:06:05,919 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:06:05,957 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:05,959 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'workspace';
+2026-03-05 00:06:05,959 - INFO - sqlalchemy.engine.Engine - [generated in 0.00065s] ()
+2026-03-05 00:06:05,965 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace (
+                    id VARCHAR(64) PRIMARY KEY,
+                    name VARCHAR(128) NOT NULL,
+                    description VARCHAR(512) DEFAULT '',
+                    owner_id UUID NOT NULL REFERENCES "user"(id),
+                    workspace_type VARCHAR(20) DEFAULT 'personal',
+                    status VARCHAR(20) DEFAULT 'active',
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:06:05,967 - INFO - sqlalchemy.engine.Engine - [generated in 0.00242s] ()
+2026-03-05 00:06:05,970 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_name ON workspace(name);
+2026-03-05 00:06:05,970 - INFO - sqlalchemy.engine.Engine - [generated in 0.00045s] ()
+2026-03-05 00:06:05,973 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_status ON workspace(status);
+2026-03-05 00:06:05,973 - INFO - sqlalchemy.engine.Engine - [generated in 0.00039s] ()
+2026-03-05 00:06:05,975 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_create_time ON workspace(create_time);
+2026-03-05 00:06:05,976 - INFO - sqlalchemy.engine.Engine - [generated in 0.00049s] ()
+2026-03-05 00:06:05,979 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace_member (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id),
+                    user_id UUID NOT NULL REFERENCES "user"(id),
+                    role VARCHAR(50) DEFAULT 'USER',
+                    join_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    is_active BOOLEAN DEFAULT TRUE,
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, user_id)
+                );
+            
+2026-03-05 00:06:05,981 - INFO - sqlalchemy.engine.Engine - [generated in 0.00201s] ()
+2026-03-05 00:06:05,985 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_workspace_id ON workspace_member(workspace_id);
+2026-03-05 00:06:05,985 - INFO - sqlalchemy.engine.Engine - [generated in 0.00055s] ()
+2026-03-05 00:06:05,988 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_user_id ON workspace_member(user_id);
+2026-03-05 00:06:05,988 - INFO - sqlalchemy.engine.Engine - [generated in 0.00052s] ()
+2026-03-05 00:06:05,990 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_is_active ON workspace_member(is_active);
+2026-03-05 00:06:05,991 - INFO - sqlalchemy.engine.Engine - [generated in 0.00039s] ()
+2026-03-05 00:06:05,994 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_join_time ON workspace_member(join_time);
+2026-03-05 00:06:05,994 - INFO - sqlalchemy.engine.Engine - [generated in 0.00049s] ()
+2026-03-05 00:06:05,997 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace (id, name, description, owner_id, workspace_type, status, meta, create_time, update_time)
+                SELECT 'default', '共享工作空间', '系统默认共享工作空间，所有用户都可以访问', u.id, 'shared', 'active', '{}', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.username = 'admin' AND u.is_active = TRUE
+                LIMIT 1
+                ON CONFLICT (id) DO NOTHING
+            
+2026-03-05 00:06:05,999 - INFO - sqlalchemy.engine.Engine - [generated in 0.00104s] ()
+2026-03-05 00:06:06,002 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace_member (id, workspace_id, user_id, role, join_time, is_active, meta, create_time, update_time)
+                SELECT 
+                    gen_random_uuid(),
+                    'default',
+                    u.id,
+                    CASE 
+                        WHEN u.username = 'admin' THEN 'OWNER'
+                        ELSE 'USER'
+                    END,
+                    CURRENT_TIMESTAMP,
+                    TRUE,
+                    '{}',
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.is_active = TRUE
+                ON CONFLICT (workspace_id, user_id) DO NOTHING;
+            
+2026-03-05 00:06:06,004 - INFO - sqlalchemy.engine.Engine - [generated in 0.00192s] ()
+2026-03-05 00:06:06,006 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,008 - INFO - MindWord - ✅ 工作空间模块初始化完成
+2026-03-05 00:06:06,014 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,015 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(64) NOT NULL UNIQUE,
+                    description VARCHAR(256) DEFAULT '',
+                    is_system BOOLEAN DEFAULT FALSE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:06:06,016 - INFO - sqlalchemy.engine.Engine - [generated in 0.00115s] ()
+2026-03-05 00:06:06,020 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_code ON role(code);
+2026-03-05 00:06:06,020 - INFO - sqlalchemy.engine.Engine - [generated in 0.00057s] ()
+2026-03-05 00:06:06,024 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(128) NOT NULL UNIQUE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    action VARCHAR(32) NOT NULL,
+                    description VARCHAR(256) DEFAULT '',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:06:06,025 - INFO - sqlalchemy.engine.Engine - [generated in 0.00149s] ()
+2026-03-05 00:06:06,028 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_code ON permission(code);
+2026-03-05 00:06:06,028 - INFO - sqlalchemy.engine.Engine - [generated in 0.00049s] ()
+2026-03-05 00:06:06,031 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_resource_type ON permission(resource_type);
+2026-03-05 00:06:06,031 - INFO - sqlalchemy.engine.Engine - [generated in 0.00040s] ()
+2026-03-05 00:06:06,033 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role_permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    permission_id UUID NOT NULL REFERENCES permission(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(role_id, permission_id)
+                );
+            
+2026-03-05 00:06:06,034 - INFO - sqlalchemy.engine.Engine - [generated in 0.00115s] ()
+2026-03-05 00:06:06,037 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_role_id ON role_permission(role_id);
+2026-03-05 00:06:06,037 - INFO - sqlalchemy.engine.Engine - [generated in 0.00038s] ()
+2026-03-05 00:06:06,039 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_permission_id ON role_permission(permission_id);
+2026-03-05 00:06:06,039 - INFO - sqlalchemy.engine.Engine - [generated in 0.00038s] ()
+2026-03-05 00:06:06,042 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS user_role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    scope VARCHAR(32) DEFAULT 'global',
+                    scope_id VARCHAR(64),
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(user_id, role_id, scope, scope_id)
+                );
+            
+2026-03-05 00:06:06,044 - INFO - sqlalchemy.engine.Engine - [generated in 0.00171s] ()
+2026-03-05 00:06:06,046 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_user_id ON user_role(user_id);
+2026-03-05 00:06:06,047 - INFO - sqlalchemy.engine.Engine - [generated in 0.00044s] ()
+2026-03-05 00:06:06,051 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_role_id ON user_role(role_id);
+2026-03-05 00:06:06,051 - INFO - sqlalchemy.engine.Engine - [generated in 0.00090s] ()
+2026-03-05 00:06:06,057 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS resource_share (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    resource_id VARCHAR(64) NOT NULL,
+                    shared_by_user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, resource_type, resource_id)
+                );
+            
+2026-03-05 00:06:06,058 - INFO - sqlalchemy.engine.Engine - [generated in 0.00233s] ()
+2026-03-05 00:06:06,063 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_workspace_id ON resource_share(workspace_id);
+2026-03-05 00:06:06,064 - INFO - sqlalchemy.engine.Engine - [generated in 0.00072s] ()
+2026-03-05 00:06:06,068 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_resource ON resource_share(resource_type, resource_id);
+2026-03-05 00:06:06,069 - INFO - sqlalchemy.engine.Engine - [generated in 0.00067s] ()
+2026-03-05 00:06:06,072 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO permission (id, name, code, resource_type, action, description)
+                VALUES
+                    (gen_random_uuid(), '用户-查看', 'user:read', 'user', 'read', '查看用户'),
+                    (gen_random_uuid(), '用户-创建', 'user:create', 'user', 'create', '创建用户'),
+                    (gen_random_uuid(), '用户-更新', 'user:update', 'user', 'update', '更新用户'),
+                    (gen_random_uuid(), '用户-删除', 'user:delete', 'user', 'delete', '删除用户'),
+                    (gen_random_uuid(), '角色-查看', 'role:read', 'role', 'read', '查看角色'),
+                    (gen_random_uuid(), '角色-创建', 'role:create', 'role', 'create', '创建角色'),
+                    (gen_random_uuid(), '角色-更新', 'role:update', 'role', 'update', '更新角色'),
+                    (gen_random_uuid(), '角色-删除', 'role:delete', 'role', 'delete', '删除角色'),
+                    (gen_random_uuid(), '工作空间-查看', 'workspace:read', 'workspace', 'read', '查看工作空间'),
+                    (gen_random_uuid(), '工作空间-创建', 'workspace:create', 'workspace', 'create', '创建工作空间'),
+                    (gen_random_uuid(), '工作空间-更新', 'workspace:update', 'workspace', 'update', '更新工作空间'),
+                    (gen_random_uuid(), '工作空间-删除', 'workspace:delete', 'workspace', 'delete', '删除工作空间'),
+                    (gen_random_uuid(), '工作空间-成员', 'workspace:member', 'workspace', 'member', '管理成员'),
+                    (gen_random_uuid(), '应用-分享', 'application:share', 'application', 'share', '分享应用'),
+                    (gen_random_uuid(), '工具-分享', 'tool:share', 'tool', 'share', '分享工具'),
+                    (gen_random_uuid(), '知识库-分享', 'knowledge:share', 'knowledge', 'share', '分享知识库'),
+                    (gen_random_uuid(), '模型-分享', 'model:share', 'model', 'share', '分享模型'),
+                    (gen_random_uuid(), '操作日志-查看', 'operate_log:read', 'operate_log', 'read', '查看操作日志')
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:06:06,078 - INFO - sqlalchemy.engine.Engine - [generated in 0.00574s] ()
+2026-03-05 00:06:06,084 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO role (id, name, code, description, is_system)
+                VALUES
+                    (gen_random_uuid(), '系统管理员', 'ADMIN', '系统管理员，拥有全部权限', TRUE),
+                    (gen_random_uuid(), '工作空间管理员', 'WORKSPACE_MANAGE', '可管理组/全局工作空间及成员', TRUE),
+                    (gen_random_uuid(), '普通用户', 'USER', '普通用户，可使用个人/组/全局空间资源', TRUE)
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:06:06,086 - INFO - sqlalchemy.engine.Engine - [generated in 0.00182s] ()
+2026-03-05 00:06:06,091 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,093 - INFO - MindWord - ✅ RBAC 与资源分享表初始化完成
+2026-03-05 00:06:06,117 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:06:06,118 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,121 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:06:06,121 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,124 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:06:06,124 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,126 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,127 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application_folder'
+                );
+            
+2026-03-05 00:06:06,127 - INFO - sqlalchemy.engine.Engine - [generated in 0.00076s] {}
+2026-03-05 00:06:06,131 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application'
+                );
+            
+2026-03-05 00:06:06,132 - INFO - sqlalchemy.engine.Engine - [generated in 0.00110s] {}
+2026-03-05 00:06:06,134 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,135 - INFO - MindWord - ✅ 应用相关表初始化完成
+2026-03-05 00:06:06,164 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:06:06,164 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,167 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:06:06,168 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,169 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:06:06,170 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,171 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,172 - INFO - sqlalchemy.engine.Engine - ALTER TABLE knowledge  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:06:06,172 - INFO - sqlalchemy.engine.Engine - [generated in 0.00029s] {}
+2026-03-05 00:06:06,176 - INFO - sqlalchemy.engine.Engine - ALTER TABLE document   ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:06:06,176 - INFO - sqlalchemy.engine.Engine - [generated in 0.00048s] {}
+2026-03-05 00:06:06,181 - INFO - sqlalchemy.engine.Engine - ALTER TABLE paragraph  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:06:06,181 - INFO - sqlalchemy.engine.Engine - [generated in 0.00061s] {}
+2026-03-05 00:06:06,184 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge_folder'
+                        );
+                    
+2026-03-05 00:06:06,185 - INFO - sqlalchemy.engine.Engine - [generated in 0.00094s] {}
+2026-03-05 00:06:06,188 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge'
+                        );
+                    
+2026-03-05 00:06:06,189 - INFO - sqlalchemy.engine.Engine - [generated in 0.00103s] {}
+2026-03-05 00:06:06,191 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'document'
+                        );
+                    
+2026-03-05 00:06:06,192 - INFO - sqlalchemy.engine.Engine - [generated in 0.00100s] {}
+2026-03-05 00:06:06,194 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'paragraph'
+                        );
+                    
+2026-03-05 00:06:06,195 - INFO - sqlalchemy.engine.Engine - [generated in 0.00091s] {}
+2026-03-05 00:06:06,197 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'milvus_collection'
+                        );
+                    
+2026-03-05 00:06:06,198 - INFO - sqlalchemy.engine.Engine - [generated in 0.00071s] {}
+2026-03-05 00:06:06,199 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'vector_embedding'
+                        );
+                    
+2026-03-05 00:06:06,200 - INFO - sqlalchemy.engine.Engine - [generated in 0.00077s] {}
+2026-03-05 00:06:06,202 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'document' AND column_name = 'is_active'
+                    
+2026-03-05 00:06:06,202 - INFO - sqlalchemy.engine.Engine - [generated in 0.00049s] {}
+2026-03-05 00:06:06,207 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'paragraph' AND column_name = 'is_active'
+                    
+2026-03-05 00:06:06,208 - INFO - sqlalchemy.engine.Engine - [generated in 0.00084s] {}
+2026-03-05 00:06:06,212 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name 
+                        FROM information_schema.columns 
+                        WHERE table_name = 'knowledge_folder' 
+                        AND column_name = 'description'
+                    
+2026-03-05 00:06:06,212 - INFO - sqlalchemy.engine.Engine - [generated in 0.00083s] {}
+2026-03-05 00:06:06,215 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM knowledge_folder WHERE name = '默认文件夹'
+2026-03-05 00:06:06,215 - INFO - sqlalchemy.engine.Engine - [generated in 0.00041s] {}
+2026-03-05 00:06:06,217 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,221 - INFO - MindWord - ✅ 知识库文件夹表初始化完成
+2026-03-05 00:06:06,255 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:06:06,255 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,257 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:06:06,258 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,261 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:06:06,261 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:06:06,263 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,263 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'tool_folder'
+                );
+            
+2026-03-05 00:06:06,264 - INFO - sqlalchemy.engine.Engine - [generated in 0.00078s] {}
+2026-03-05 00:06:06,267 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,269 - INFO - MindWord - ✅ 工具文件夹表初始化完成
+2026-03-05 00:06:06,299 - INFO - MindWord - ✅ 长期记忆表初始化完成
+2026-03-05 00:06:06,304 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,305 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS license (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    license_key TEXT NOT NULL,
+                    edition VARCHAR(16) NOT NULL DEFAULT 'CE',
+                    licensee VARCHAR(256) DEFAULT '',
+                    issued_at TIMESTAMP,
+                    expires_at TIMESTAMP,
+                    is_valid BOOLEAN DEFAULT FALSE,
+                    activated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    activated_by UUID
+                );
+            
+2026-03-05 00:06:06,306 - INFO - sqlalchemy.engine.Engine - [generated in 0.00105s] ()
+2026-03-05 00:06:06,309 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,312 - INFO - MindWord - ✅ License 授权表初始化完成
+2026-03-05 00:06:06,316 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,317 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workflow_template (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(128) NOT NULL,
+                    description TEXT DEFAULT '',
+                    workflow_data JSONB NOT NULL,
+                    user_id UUID,
+                    is_builtin BOOLEAN DEFAULT FALSE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:06:06,318 - INFO - sqlalchemy.engine.Engine - [generated in 0.00122s] ()
+2026-03-05 00:06:06,321 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,323 - INFO - MindWord - ✅ 工作流模板表初始化完成
+2026-03-05 00:06:06,326 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:06:06,327 - INFO - sqlalchemy.engine.Engine - SELECT chat_session.id 
+FROM chat_session 
+WHERE chat_session.is_active = false
+2026-03-05 00:06:06,328 - INFO - sqlalchemy.engine.Engine - [generated in 0.00052s] ()
+2026-03-05 00:06:06,333 - INFO - sqlalchemy.engine.Engine - DELETE FROM chat_message WHERE chat_message.session_id IN ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::UUID, $6::UUID, $7::UUID, $8::UUID, $9::UUID, $10::UUID, $11::UUID, $12::UUID)
+2026-03-05 00:06:06,333 - INFO - sqlalchemy.engine.Engine - [generated in 0.00070s] (UUID('05fc47d4-3041-4f15-863c-325a078e9d4b'), UUID('e8430056-ad9d-4e16-889f-b5512602449e'), UUID('c4dd6e85-c2e7-4f82-820d-1af2d3440311'), UUID('327150f2-2222-4b7d-86a6-11509e1eb4cf'), UUID('367c6487-7f4e-4779-a1d0-8b054890aecd'), UUID('13c8ba1e-ee6a-47c5-af8d-f9a0d069dbab'), UUID('4f0e8e67-3ed9-4266-a02f-098aae115886'), UUID('05f0de17-aa0c-4ace-986d-cbb140b01fb1'), UUID('c26ef053-909d-4d30-a646-918d259c7451'), UUID('b8a7230b-1825-4850-b593-9236edc6ad15'), UUID('f5caaeba-3e39-4dce-974c-89410aaf07db'), UUID('2dc41562-9736-481a-8eae-d7a677f728c7'))
+2026-03-05 00:06:06,337 - INFO - sqlalchemy.engine.Engine - DELETE FROM chat_session WHERE chat_session.id IN ($1::UUID, $2::UUID, $3::UUID, $4::UUID, $5::UUID, $6::UUID, $7::UUID, $8::UUID, $9::UUID, $10::UUID, $11::UUID, $12::UUID)
+2026-03-05 00:06:06,338 - INFO - sqlalchemy.engine.Engine - [generated in 0.00073s] (UUID('05fc47d4-3041-4f15-863c-325a078e9d4b'), UUID('e8430056-ad9d-4e16-889f-b5512602449e'), UUID('c4dd6e85-c2e7-4f82-820d-1af2d3440311'), UUID('327150f2-2222-4b7d-86a6-11509e1eb4cf'), UUID('367c6487-7f4e-4779-a1d0-8b054890aecd'), UUID('13c8ba1e-ee6a-47c5-af8d-f9a0d069dbab'), UUID('4f0e8e67-3ed9-4266-a02f-098aae115886'), UUID('05f0de17-aa0c-4ace-986d-cbb140b01fb1'), UUID('c26ef053-909d-4d30-a646-918d259c7451'), UUID('b8a7230b-1825-4850-b593-9236edc6ad15'), UUID('f5caaeba-3e39-4dce-974c-89410aaf07db'), UUID('2dc41562-9736-481a-8eae-d7a677f728c7'))
+2026-03-05 00:06:06,341 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:06:06,345 - INFO - MindWord - 🧹 已清理 12 条软删除的聊天会话
+2026-03-05 00:06:06,362 - INFO - MindWord - ✅ 资源管理器已启动
+2026-03-05 00:06:06,364 - INFO - apps.knowledge.services.resource_manager - 🚀 资源管理器启动
+2026-03-05 00:06:06,365 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:06:06,366 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:06:06,366 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:06:06,366 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:06:06,366 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
+2026-03-05 00:07:30,121 - INFO - MindWord - Shutting down...
+2026-03-05 00:07:30,122 - INFO - MindWord - 🔌 飞书WS连接已关闭
+2026-03-05 00:07:30,122 - INFO - apps.knowledge.services.resource_manager - 🛑 资源管理器停止
+2026-03-05 00:07:30,122 - INFO - MindWord - 🧹 资源管理器已关闭
+2026-03-05 00:07:30,124 - INFO - MindWord - 🔌 数据库连接已关闭
+2026-03-05 00:07:30,126 - INFO - MindWord - 🔌 Redis连接已关闭
+2026-03-05 00:07:43,947 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:07:43,947 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:07:43,948 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:07:43,948 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:07:44,708 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:07:44,708 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:07:44,708 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:07:44,708 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:07:45,113 - INFO - MindWord - Starting up MindWord API...
+2026-03-05 00:07:45,118 - INFO - MindWord - ✅ 应用组件初始化完成
+2026-03-05 00:07:45,175 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:07:45,176 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:07:45,181 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:07:45,181 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:07:45,185 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:07:45,186 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:07:45,189 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,192 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,194 - INFO - sqlalchemy.engine.Engine - [generated in 0.00108s] ('user', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,199 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,199 - INFO - sqlalchemy.engine.Engine - [cached since 0.007518s ago] ('application_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,202 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,202 - INFO - sqlalchemy.engine.Engine - [cached since 0.01008s ago] ('application', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,204 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,204 - INFO - sqlalchemy.engine.Engine - [cached since 0.012s ago] ('workspace', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,206 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,206 - INFO - sqlalchemy.engine.Engine - [cached since 0.01418s ago] ('workspace_member', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,208 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,209 - INFO - sqlalchemy.engine.Engine - [cached since 0.0163s ago] ('knowledge_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,210 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,211 - INFO - sqlalchemy.engine.Engine - [cached since 0.01821s ago] ('knowledge', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,212 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,213 - INFO - sqlalchemy.engine.Engine - [cached since 0.0202s ago] ('document', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,214 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,215 - INFO - sqlalchemy.engine.Engine - [cached since 0.02255s ago] ('paragraph', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,216 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,218 - INFO - sqlalchemy.engine.Engine - [cached since 0.0249s ago] ('tool_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,219 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,220 - INFO - sqlalchemy.engine.Engine - [cached since 0.02728s ago] ('tool', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,221 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,222 - INFO - sqlalchemy.engine.Engine - [cached since 0.02927s ago] ('model', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,223 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,224 - INFO - sqlalchemy.engine.Engine - [cached since 0.03151s ago] ('chat_session', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,225 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,226 - INFO - sqlalchemy.engine.Engine - [cached since 0.03341s ago] ('chat_message', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,227 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,228 - INFO - sqlalchemy.engine.Engine - [cached since 0.03522s ago] ('chat_config', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,229 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,230 - INFO - sqlalchemy.engine.Engine - [cached since 0.03742s ago] ('workflow_template', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,231 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,233 - INFO - sqlalchemy.engine.Engine - [cached since 0.0404s ago] ('model_provider', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,235 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,236 - INFO - sqlalchemy.engine.Engine - [cached since 0.04331s ago] ('model_type_info', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,238 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:07:45,238 - INFO - sqlalchemy.engine.Engine - [cached since 0.04579s ago] ('long_term_memory', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:07:45,240 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,245 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,282 - INFO - sqlalchemy.engine.Engine - SELECT "user".id, "user".email, "user".phone, "user".nick_name, "user".username, "user".password, "user".role, "user".source, "user".is_active, "user".language, "user".create_time, "user".update_time 
+FROM "user" 
+WHERE "user".username = $1::VARCHAR
+2026-03-05 00:07:45,283 - INFO - sqlalchemy.engine.Engine - [generated in 0.00103s] ('admin',)
+2026-03-05 00:07:45,289 - INFO - MindWord - ✅ 数据库初始化完成
+2026-03-05 00:07:45,292 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:07:45,334 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,335 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'workspace';
+2026-03-05 00:07:45,336 - INFO - sqlalchemy.engine.Engine - [generated in 0.00055s] ()
+2026-03-05 00:07:45,343 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace (
+                    id VARCHAR(64) PRIMARY KEY,
+                    name VARCHAR(128) NOT NULL,
+                    description VARCHAR(512) DEFAULT '',
+                    owner_id UUID NOT NULL REFERENCES "user"(id),
+                    workspace_type VARCHAR(20) DEFAULT 'personal',
+                    status VARCHAR(20) DEFAULT 'active',
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:07:45,344 - INFO - sqlalchemy.engine.Engine - [generated in 0.00150s] ()
+2026-03-05 00:07:45,348 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_name ON workspace(name);
+2026-03-05 00:07:45,348 - INFO - sqlalchemy.engine.Engine - [generated in 0.00053s] ()
+2026-03-05 00:07:45,351 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_status ON workspace(status);
+2026-03-05 00:07:45,351 - INFO - sqlalchemy.engine.Engine - [generated in 0.00040s] ()
+2026-03-05 00:07:45,354 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_create_time ON workspace(create_time);
+2026-03-05 00:07:45,354 - INFO - sqlalchemy.engine.Engine - [generated in 0.00071s] ()
+2026-03-05 00:07:45,358 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace_member (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id),
+                    user_id UUID NOT NULL REFERENCES "user"(id),
+                    role VARCHAR(50) DEFAULT 'USER',
+                    join_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    is_active BOOLEAN DEFAULT TRUE,
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, user_id)
+                );
+            
+2026-03-05 00:07:45,359 - INFO - sqlalchemy.engine.Engine - [generated in 0.00139s] ()
+2026-03-05 00:07:45,362 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_workspace_id ON workspace_member(workspace_id);
+2026-03-05 00:07:45,362 - INFO - sqlalchemy.engine.Engine - [generated in 0.00075s] ()
+2026-03-05 00:07:45,365 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_user_id ON workspace_member(user_id);
+2026-03-05 00:07:45,366 - INFO - sqlalchemy.engine.Engine - [generated in 0.00046s] ()
+2026-03-05 00:07:45,368 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_is_active ON workspace_member(is_active);
+2026-03-05 00:07:45,368 - INFO - sqlalchemy.engine.Engine - [generated in 0.00039s] ()
+2026-03-05 00:07:45,371 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_join_time ON workspace_member(join_time);
+2026-03-05 00:07:45,371 - INFO - sqlalchemy.engine.Engine - [generated in 0.00040s] ()
+2026-03-05 00:07:45,374 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace (id, name, description, owner_id, workspace_type, status, meta, create_time, update_time)
+                SELECT 'default', '共享工作空间', '系统默认共享工作空间，所有用户都可以访问', u.id, 'shared', 'active', '{}', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.username = 'admin' AND u.is_active = TRUE
+                LIMIT 1
+                ON CONFLICT (id) DO NOTHING
+            
+2026-03-05 00:07:45,375 - INFO - sqlalchemy.engine.Engine - [generated in 0.00101s] ()
+2026-03-05 00:07:45,378 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace_member (id, workspace_id, user_id, role, join_time, is_active, meta, create_time, update_time)
+                SELECT 
+                    gen_random_uuid(),
+                    'default',
+                    u.id,
+                    CASE 
+                        WHEN u.username = 'admin' THEN 'OWNER'
+                        ELSE 'USER'
+                    END,
+                    CURRENT_TIMESTAMP,
+                    TRUE,
+                    '{}',
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.is_active = TRUE
+                ON CONFLICT (workspace_id, user_id) DO NOTHING;
+            
+2026-03-05 00:07:45,380 - INFO - sqlalchemy.engine.Engine - [generated in 0.00197s] ()
+2026-03-05 00:07:45,383 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,385 - INFO - MindWord - ✅ 工作空间模块初始化完成
+2026-03-05 00:07:45,389 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,390 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(64) NOT NULL UNIQUE,
+                    description VARCHAR(256) DEFAULT '',
+                    is_system BOOLEAN DEFAULT FALSE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:07:45,391 - INFO - sqlalchemy.engine.Engine - [generated in 0.00116s] ()
+2026-03-05 00:07:45,393 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_code ON role(code);
+2026-03-05 00:07:45,394 - INFO - sqlalchemy.engine.Engine - [generated in 0.00038s] ()
+2026-03-05 00:07:45,396 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(128) NOT NULL UNIQUE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    action VARCHAR(32) NOT NULL,
+                    description VARCHAR(256) DEFAULT '',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:07:45,397 - INFO - sqlalchemy.engine.Engine - [generated in 0.00142s] ()
+2026-03-05 00:07:45,400 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_code ON permission(code);
+2026-03-05 00:07:45,401 - INFO - sqlalchemy.engine.Engine - [generated in 0.00042s] ()
+2026-03-05 00:07:45,403 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_resource_type ON permission(resource_type);
+2026-03-05 00:07:45,403 - INFO - sqlalchemy.engine.Engine - [generated in 0.00034s] ()
+2026-03-05 00:07:45,405 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role_permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    permission_id UUID NOT NULL REFERENCES permission(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(role_id, permission_id)
+                );
+            
+2026-03-05 00:07:45,407 - INFO - sqlalchemy.engine.Engine - [generated in 0.00128s] ()
+2026-03-05 00:07:45,409 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_role_id ON role_permission(role_id);
+2026-03-05 00:07:45,409 - INFO - sqlalchemy.engine.Engine - [generated in 0.00035s] ()
+2026-03-05 00:07:45,411 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_permission_id ON role_permission(permission_id);
+2026-03-05 00:07:45,411 - INFO - sqlalchemy.engine.Engine - [generated in 0.00041s] ()
+2026-03-05 00:07:45,414 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS user_role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    scope VARCHAR(32) DEFAULT 'global',
+                    scope_id VARCHAR(64),
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(user_id, role_id, scope, scope_id)
+                );
+            
+2026-03-05 00:07:45,416 - INFO - sqlalchemy.engine.Engine - [generated in 0.00138s] ()
+2026-03-05 00:07:45,418 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_user_id ON user_role(user_id);
+2026-03-05 00:07:45,418 - INFO - sqlalchemy.engine.Engine - [generated in 0.00040s] ()
+2026-03-05 00:07:45,421 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_role_id ON user_role(role_id);
+2026-03-05 00:07:45,421 - INFO - sqlalchemy.engine.Engine - [generated in 0.00035s] ()
+2026-03-05 00:07:45,423 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS resource_share (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    resource_id VARCHAR(64) NOT NULL,
+                    shared_by_user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, resource_type, resource_id)
+                );
+            
+2026-03-05 00:07:45,424 - INFO - sqlalchemy.engine.Engine - [generated in 0.00119s] ()
+2026-03-05 00:07:45,426 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_workspace_id ON resource_share(workspace_id);
+2026-03-05 00:07:45,427 - INFO - sqlalchemy.engine.Engine - [generated in 0.00039s] ()
+2026-03-05 00:07:45,429 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_resource ON resource_share(resource_type, resource_id);
+2026-03-05 00:07:45,429 - INFO - sqlalchemy.engine.Engine - [generated in 0.00040s] ()
+2026-03-05 00:07:45,433 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO permission (id, name, code, resource_type, action, description)
+                VALUES
+                    (gen_random_uuid(), '用户-查看', 'user:read', 'user', 'read', '查看用户'),
+                    (gen_random_uuid(), '用户-创建', 'user:create', 'user', 'create', '创建用户'),
+                    (gen_random_uuid(), '用户-更新', 'user:update', 'user', 'update', '更新用户'),
+                    (gen_random_uuid(), '用户-删除', 'user:delete', 'user', 'delete', '删除用户'),
+                    (gen_random_uuid(), '角色-查看', 'role:read', 'role', 'read', '查看角色'),
+                    (gen_random_uuid(), '角色-创建', 'role:create', 'role', 'create', '创建角色'),
+                    (gen_random_uuid(), '角色-更新', 'role:update', 'role', 'update', '更新角色'),
+                    (gen_random_uuid(), '角色-删除', 'role:delete', 'role', 'delete', '删除角色'),
+                    (gen_random_uuid(), '工作空间-查看', 'workspace:read', 'workspace', 'read', '查看工作空间'),
+                    (gen_random_uuid(), '工作空间-创建', 'workspace:create', 'workspace', 'create', '创建工作空间'),
+                    (gen_random_uuid(), '工作空间-更新', 'workspace:update', 'workspace', 'update', '更新工作空间'),
+                    (gen_random_uuid(), '工作空间-删除', 'workspace:delete', 'workspace', 'delete', '删除工作空间'),
+                    (gen_random_uuid(), '工作空间-成员', 'workspace:member', 'workspace', 'member', '管理成员'),
+                    (gen_random_uuid(), '应用-分享', 'application:share', 'application', 'share', '分享应用'),
+                    (gen_random_uuid(), '工具-分享', 'tool:share', 'tool', 'share', '分享工具'),
+                    (gen_random_uuid(), '知识库-分享', 'knowledge:share', 'knowledge', 'share', '分享知识库'),
+                    (gen_random_uuid(), '模型-分享', 'model:share', 'model', 'share', '分享模型'),
+                    (gen_random_uuid(), '操作日志-查看', 'operate_log:read', 'operate_log', 'read', '查看操作日志')
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:07:45,436 - INFO - sqlalchemy.engine.Engine - [generated in 0.00294s] ()
+2026-03-05 00:07:45,442 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO role (id, name, code, description, is_system)
+                VALUES
+                    (gen_random_uuid(), '系统管理员', 'ADMIN', '系统管理员，拥有全部权限', TRUE),
+                    (gen_random_uuid(), '工作空间管理员', 'WORKSPACE_MANAGE', '可管理组/全局工作空间及成员', TRUE),
+                    (gen_random_uuid(), '普通用户', 'USER', '普通用户，可使用个人/组/全局空间资源', TRUE)
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:07:45,444 - INFO - sqlalchemy.engine.Engine - [generated in 0.00173s] ()
+2026-03-05 00:07:45,449 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,451 - INFO - MindWord - ✅ RBAC 与资源分享表初始化完成
+2026-03-05 00:07:45,476 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:07:45,476 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,479 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:07:45,480 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,482 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:07:45,482 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,485 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,486 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application_folder'
+                );
+            
+2026-03-05 00:07:45,488 - INFO - sqlalchemy.engine.Engine - [generated in 0.00160s] {}
+2026-03-05 00:07:45,494 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application'
+                );
+            
+2026-03-05 00:07:45,495 - INFO - sqlalchemy.engine.Engine - [generated in 0.00130s] {}
+2026-03-05 00:07:45,498 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,500 - INFO - MindWord - ✅ 应用相关表初始化完成
+2026-03-05 00:07:45,518 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:07:45,519 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,521 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:07:45,521 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,524 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:07:45,524 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,526 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,527 - INFO - sqlalchemy.engine.Engine - ALTER TABLE knowledge  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:07:45,527 - INFO - sqlalchemy.engine.Engine - [generated in 0.00042s] {}
+2026-03-05 00:07:45,531 - INFO - sqlalchemy.engine.Engine - ALTER TABLE document   ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:07:45,531 - INFO - sqlalchemy.engine.Engine - [generated in 0.00060s] {}
+2026-03-05 00:07:45,533 - INFO - sqlalchemy.engine.Engine - ALTER TABLE paragraph  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:07:45,534 - INFO - sqlalchemy.engine.Engine - [generated in 0.00038s] {}
+2026-03-05 00:07:45,535 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge_folder'
+                        );
+                    
+2026-03-05 00:07:45,536 - INFO - sqlalchemy.engine.Engine - [generated in 0.00072s] {}
+2026-03-05 00:07:45,539 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge'
+                        );
+                    
+2026-03-05 00:07:45,540 - INFO - sqlalchemy.engine.Engine - [generated in 0.00081s] {}
+2026-03-05 00:07:45,542 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'document'
+                        );
+                    
+2026-03-05 00:07:45,543 - INFO - sqlalchemy.engine.Engine - [generated in 0.00096s] {}
+2026-03-05 00:07:45,545 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'paragraph'
+                        );
+                    
+2026-03-05 00:07:45,545 - INFO - sqlalchemy.engine.Engine - [generated in 0.00066s] {}
+2026-03-05 00:07:45,547 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'milvus_collection'
+                        );
+                    
+2026-03-05 00:07:45,548 - INFO - sqlalchemy.engine.Engine - [generated in 0.00077s] {}
+2026-03-05 00:07:45,550 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'vector_embedding'
+                        );
+                    
+2026-03-05 00:07:45,551 - INFO - sqlalchemy.engine.Engine - [generated in 0.00078s] {}
+2026-03-05 00:07:45,552 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'document' AND column_name = 'is_active'
+                    
+2026-03-05 00:07:45,554 - INFO - sqlalchemy.engine.Engine - [generated in 0.00106s] {}
+2026-03-05 00:07:45,559 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'paragraph' AND column_name = 'is_active'
+                    
+2026-03-05 00:07:45,560 - INFO - sqlalchemy.engine.Engine - [generated in 0.00089s] {}
+2026-03-05 00:07:45,563 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name 
+                        FROM information_schema.columns 
+                        WHERE table_name = 'knowledge_folder' 
+                        AND column_name = 'description'
+                    
+2026-03-05 00:07:45,564 - INFO - sqlalchemy.engine.Engine - [generated in 0.00093s] {}
+2026-03-05 00:07:45,567 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM knowledge_folder WHERE name = '默认文件夹'
+2026-03-05 00:07:45,567 - INFO - sqlalchemy.engine.Engine - [generated in 0.00045s] {}
+2026-03-05 00:07:45,570 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,573 - INFO - MindWord - ✅ 知识库文件夹表初始化完成
+2026-03-05 00:07:45,619 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:07:45,619 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,621 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:07:45,622 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,624 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:07:45,625 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:07:45,627 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,627 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'tool_folder'
+                );
+            
+2026-03-05 00:07:45,628 - INFO - sqlalchemy.engine.Engine - [generated in 0.00095s] {}
+2026-03-05 00:07:45,633 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,635 - INFO - MindWord - ✅ 工具文件夹表初始化完成
+2026-03-05 00:07:45,671 - INFO - MindWord - ✅ 长期记忆表初始化完成
+2026-03-05 00:07:45,678 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,680 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS license (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    license_key TEXT NOT NULL,
+                    edition VARCHAR(16) NOT NULL DEFAULT 'CE',
+                    licensee VARCHAR(256) DEFAULT '',
+                    issued_at TIMESTAMP,
+                    expires_at TIMESTAMP,
+                    is_valid BOOLEAN DEFAULT FALSE,
+                    activated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    activated_by UUID
+                );
+            
+2026-03-05 00:07:45,681 - INFO - sqlalchemy.engine.Engine - [generated in 0.00183s] ()
+2026-03-05 00:07:45,685 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,688 - INFO - MindWord - ✅ License 授权表初始化完成
+2026-03-05 00:07:45,693 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,694 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workflow_template (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(128) NOT NULL,
+                    description TEXT DEFAULT '',
+                    workflow_data JSONB NOT NULL,
+                    user_id UUID,
+                    is_builtin BOOLEAN DEFAULT FALSE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:07:45,696 - INFO - sqlalchemy.engine.Engine - [generated in 0.00148s] ()
+2026-03-05 00:07:45,700 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:07:45,702 - INFO - MindWord - ✅ 工作流模板表初始化完成
+2026-03-05 00:07:45,705 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:07:45,706 - INFO - sqlalchemy.engine.Engine - SELECT chat_session.id 
+FROM chat_session 
+WHERE chat_session.is_active = false
+2026-03-05 00:07:45,707 - INFO - sqlalchemy.engine.Engine - [generated in 0.00069s] ()
+2026-03-05 00:07:45,711 - INFO - MindWord - ✅ 无需清理软删除数据
+2026-03-05 00:07:45,711 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:07:45,726 - INFO - MindWord - ✅ 资源管理器已启动
+2026-03-05 00:07:45,728 - INFO - apps.knowledge.services.resource_manager - 🚀 资源管理器启动
+2026-03-05 00:07:45,729 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:07:45,730 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:07:45,731 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:07:45,731 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:07:45,731 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
+2026-03-05 00:08:12,294 - INFO - MindWord - Shutting down...
+2026-03-05 00:08:12,295 - INFO - MindWord - 🔌 飞书WS连接已关闭
+2026-03-05 00:08:12,295 - INFO - apps.knowledge.services.resource_manager - 🛑 资源管理器停止
+2026-03-05 00:08:12,295 - INFO - MindWord - 🧹 资源管理器已关闭
+2026-03-05 00:08:12,297 - INFO - MindWord - 🔌 数据库连接已关闭
+2026-03-05 00:08:12,298 - INFO - MindWord - 🔌 Redis连接已关闭
+2026-03-05 00:08:26,319 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:08:26,320 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:08:26,320 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:08:26,321 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:08:27,092 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:08:27,093 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:08:27,093 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:08:27,093 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:08:27,526 - INFO - MindWord - Starting up MindWord API...
+2026-03-05 00:08:27,533 - INFO - MindWord - ✅ 应用组件初始化完成
+2026-03-05 00:08:27,597 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:27,598 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:08:27,602 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:27,603 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:08:27,607 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:27,608 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:08:27,611 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:27,615 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,616 - INFO - sqlalchemy.engine.Engine - [generated in 0.00121s] ('user', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,622 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,623 - INFO - sqlalchemy.engine.Engine - [cached since 0.007252s ago] ('application_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,624 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,625 - INFO - sqlalchemy.engine.Engine - [cached since 0.009716s ago] ('application', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,627 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,628 - INFO - sqlalchemy.engine.Engine - [cached since 0.01234s ago] ('workspace', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,631 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,632 - INFO - sqlalchemy.engine.Engine - [cached since 0.01654s ago] ('workspace_member', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,634 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,635 - INFO - sqlalchemy.engine.Engine - [cached since 0.0194s ago] ('knowledge_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,637 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,637 - INFO - sqlalchemy.engine.Engine - [cached since 0.02194s ago] ('knowledge', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,639 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,639 - INFO - sqlalchemy.engine.Engine - [cached since 0.02411s ago] ('document', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,641 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,642 - INFO - sqlalchemy.engine.Engine - [cached since 0.02656s ago] ('paragraph', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,644 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,645 - INFO - sqlalchemy.engine.Engine - [cached since 0.02944s ago] ('tool_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,647 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,647 - INFO - sqlalchemy.engine.Engine - [cached since 0.03267s ago] ('tool', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,650 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,651 - INFO - sqlalchemy.engine.Engine - [cached since 0.03571s ago] ('model', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,653 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,654 - INFO - sqlalchemy.engine.Engine - [cached since 0.03813s ago] ('chat_session', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,655 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,656 - INFO - sqlalchemy.engine.Engine - [cached since 0.04056s ago] ('chat_message', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,657 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,658 - INFO - sqlalchemy.engine.Engine - [cached since 0.0428s ago] ('chat_config', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,660 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,661 - INFO - sqlalchemy.engine.Engine - [cached since 0.04526s ago] ('workflow_template', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,662 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,663 - INFO - sqlalchemy.engine.Engine - [cached since 0.04748s ago] ('model_provider', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,664 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,665 - INFO - sqlalchemy.engine.Engine - [cached since 0.04982s ago] ('model_type_info', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,667 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:27,668 - INFO - sqlalchemy.engine.Engine - [cached since 0.05198s ago] ('long_term_memory', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:27,669 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:27,675 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:27,715 - INFO - sqlalchemy.engine.Engine - SELECT "user".id, "user".email, "user".phone, "user".nick_name, "user".username, "user".password, "user".role, "user".source, "user".is_active, "user".language, "user".create_time, "user".update_time 
+FROM "user" 
+WHERE "user".username = $1::VARCHAR
+2026-03-05 00:08:27,715 - INFO - sqlalchemy.engine.Engine - [generated in 0.00096s] ('admin',)
+2026-03-05 00:08:27,723 - INFO - MindWord - ✅ 数据库初始化完成
+2026-03-05 00:08:27,727 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:08:27,768 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:27,769 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'workspace';
+2026-03-05 00:08:27,769 - INFO - sqlalchemy.engine.Engine - [generated in 0.00034s] ()
+2026-03-05 00:08:27,776 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace (
+                    id VARCHAR(64) PRIMARY KEY,
+                    name VARCHAR(128) NOT NULL,
+                    description VARCHAR(512) DEFAULT '',
+                    owner_id UUID NOT NULL REFERENCES "user"(id),
+                    workspace_type VARCHAR(20) DEFAULT 'personal',
+                    status VARCHAR(20) DEFAULT 'active',
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:27,778 - INFO - sqlalchemy.engine.Engine - [generated in 0.00156s] ()
+2026-03-05 00:08:27,780 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_name ON workspace(name);
+2026-03-05 00:08:27,781 - INFO - sqlalchemy.engine.Engine - [generated in 0.00063s] ()
+2026-03-05 00:08:27,784 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_status ON workspace(status);
+2026-03-05 00:08:27,785 - INFO - sqlalchemy.engine.Engine - [generated in 0.00055s] ()
+2026-03-05 00:08:27,787 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_create_time ON workspace(create_time);
+2026-03-05 00:08:27,787 - INFO - sqlalchemy.engine.Engine - [generated in 0.00042s] ()
+2026-03-05 00:08:27,790 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace_member (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id),
+                    user_id UUID NOT NULL REFERENCES "user"(id),
+                    role VARCHAR(50) DEFAULT 'USER',
+                    join_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    is_active BOOLEAN DEFAULT TRUE,
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, user_id)
+                );
+            
+2026-03-05 00:08:27,791 - INFO - sqlalchemy.engine.Engine - [generated in 0.00144s] ()
+2026-03-05 00:08:27,793 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_workspace_id ON workspace_member(workspace_id);
+2026-03-05 00:08:27,794 - INFO - sqlalchemy.engine.Engine - [generated in 0.00037s] ()
+2026-03-05 00:08:27,797 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_user_id ON workspace_member(user_id);
+2026-03-05 00:08:27,797 - INFO - sqlalchemy.engine.Engine - [generated in 0.00048s] ()
+2026-03-05 00:08:27,801 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_is_active ON workspace_member(is_active);
+2026-03-05 00:08:27,801 - INFO - sqlalchemy.engine.Engine - [generated in 0.00048s] ()
+2026-03-05 00:08:27,803 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_join_time ON workspace_member(join_time);
+2026-03-05 00:08:27,804 - INFO - sqlalchemy.engine.Engine - [generated in 0.00041s] ()
+2026-03-05 00:08:27,806 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace (id, name, description, owner_id, workspace_type, status, meta, create_time, update_time)
+                SELECT 'default', '共享工作空间', '系统默认共享工作空间，所有用户都可以访问', u.id, 'shared', 'active', '{}', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.username = 'admin' AND u.is_active = TRUE
+                LIMIT 1
+                ON CONFLICT (id) DO NOTHING
+            
+2026-03-05 00:08:27,807 - INFO - sqlalchemy.engine.Engine - [generated in 0.00104s] ()
+2026-03-05 00:08:27,811 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace_member (id, workspace_id, user_id, role, join_time, is_active, meta, create_time, update_time)
+                SELECT 
+                    gen_random_uuid(),
+                    'default',
+                    u.id,
+                    CASE 
+                        WHEN u.username = 'admin' THEN 'OWNER'
+                        ELSE 'USER'
+                    END,
+                    CURRENT_TIMESTAMP,
+                    TRUE,
+                    '{}',
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.is_active = TRUE
+                ON CONFLICT (workspace_id, user_id) DO NOTHING;
+            
+2026-03-05 00:08:27,813 - INFO - sqlalchemy.engine.Engine - [generated in 0.00213s] ()
+2026-03-05 00:08:27,817 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:27,819 - INFO - MindWord - ✅ 工作空间模块初始化完成
+2026-03-05 00:08:27,823 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:27,824 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(64) NOT NULL UNIQUE,
+                    description VARCHAR(256) DEFAULT '',
+                    is_system BOOLEAN DEFAULT FALSE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:27,825 - INFO - sqlalchemy.engine.Engine - [generated in 0.00102s] ()
+2026-03-05 00:08:27,828 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_code ON role(code);
+2026-03-05 00:08:27,828 - INFO - sqlalchemy.engine.Engine - [generated in 0.00039s] ()
+2026-03-05 00:08:27,831 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(128) NOT NULL UNIQUE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    action VARCHAR(32) NOT NULL,
+                    description VARCHAR(256) DEFAULT '',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:27,832 - INFO - sqlalchemy.engine.Engine - [generated in 0.00126s] ()
+2026-03-05 00:08:27,835 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_code ON permission(code);
+2026-03-05 00:08:27,835 - INFO - sqlalchemy.engine.Engine - [generated in 0.00036s] ()
+2026-03-05 00:08:27,837 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_resource_type ON permission(resource_type);
+2026-03-05 00:08:27,837 - INFO - sqlalchemy.engine.Engine - [generated in 0.00037s] ()
+2026-03-05 00:08:27,840 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role_permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    permission_id UUID NOT NULL REFERENCES permission(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(role_id, permission_id)
+                );
+            
+2026-03-05 00:08:27,841 - INFO - sqlalchemy.engine.Engine - [generated in 0.00104s] ()
+2026-03-05 00:08:27,843 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_role_id ON role_permission(role_id);
+2026-03-05 00:08:27,844 - INFO - sqlalchemy.engine.Engine - [generated in 0.00042s] ()
+2026-03-05 00:08:27,846 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_permission_id ON role_permission(permission_id);
+2026-03-05 00:08:27,846 - INFO - sqlalchemy.engine.Engine - [generated in 0.00034s] ()
+2026-03-05 00:08:27,849 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS user_role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    scope VARCHAR(32) DEFAULT 'global',
+                    scope_id VARCHAR(64),
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(user_id, role_id, scope, scope_id)
+                );
+            
+2026-03-05 00:08:27,850 - INFO - sqlalchemy.engine.Engine - [generated in 0.00118s] ()
+2026-03-05 00:08:27,852 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_user_id ON user_role(user_id);
+2026-03-05 00:08:27,853 - INFO - sqlalchemy.engine.Engine - [generated in 0.00038s] ()
+2026-03-05 00:08:27,855 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_role_id ON user_role(role_id);
+2026-03-05 00:08:27,855 - INFO - sqlalchemy.engine.Engine - [generated in 0.00034s] ()
+2026-03-05 00:08:27,857 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS resource_share (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    resource_id VARCHAR(64) NOT NULL,
+                    shared_by_user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, resource_type, resource_id)
+                );
+            
+2026-03-05 00:08:27,859 - INFO - sqlalchemy.engine.Engine - [generated in 0.00138s] ()
+2026-03-05 00:08:27,861 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_workspace_id ON resource_share(workspace_id);
+2026-03-05 00:08:27,861 - INFO - sqlalchemy.engine.Engine - [generated in 0.00042s] ()
+2026-03-05 00:08:27,865 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_resource ON resource_share(resource_type, resource_id);
+2026-03-05 00:08:27,865 - INFO - sqlalchemy.engine.Engine - [generated in 0.00055s] ()
+2026-03-05 00:08:27,868 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO permission (id, name, code, resource_type, action, description)
+                VALUES
+                    (gen_random_uuid(), '用户-查看', 'user:read', 'user', 'read', '查看用户'),
+                    (gen_random_uuid(), '用户-创建', 'user:create', 'user', 'create', '创建用户'),
+                    (gen_random_uuid(), '用户-更新', 'user:update', 'user', 'update', '更新用户'),
+                    (gen_random_uuid(), '用户-删除', 'user:delete', 'user', 'delete', '删除用户'),
+                    (gen_random_uuid(), '角色-查看', 'role:read', 'role', 'read', '查看角色'),
+                    (gen_random_uuid(), '角色-创建', 'role:create', 'role', 'create', '创建角色'),
+                    (gen_random_uuid(), '角色-更新', 'role:update', 'role', 'update', '更新角色'),
+                    (gen_random_uuid(), '角色-删除', 'role:delete', 'role', 'delete', '删除角色'),
+                    (gen_random_uuid(), '工作空间-查看', 'workspace:read', 'workspace', 'read', '查看工作空间'),
+                    (gen_random_uuid(), '工作空间-创建', 'workspace:create', 'workspace', 'create', '创建工作空间'),
+                    (gen_random_uuid(), '工作空间-更新', 'workspace:update', 'workspace', 'update', '更新工作空间'),
+                    (gen_random_uuid(), '工作空间-删除', 'workspace:delete', 'workspace', 'delete', '删除工作空间'),
+                    (gen_random_uuid(), '工作空间-成员', 'workspace:member', 'workspace', 'member', '管理成员'),
+                    (gen_random_uuid(), '应用-分享', 'application:share', 'application', 'share', '分享应用'),
+                    (gen_random_uuid(), '工具-分享', 'tool:share', 'tool', 'share', '分享工具'),
+                    (gen_random_uuid(), '知识库-分享', 'knowledge:share', 'knowledge', 'share', '分享知识库'),
+                    (gen_random_uuid(), '模型-分享', 'model:share', 'model', 'share', '分享模型'),
+                    (gen_random_uuid(), '操作日志-查看', 'operate_log:read', 'operate_log', 'read', '查看操作日志')
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:08:27,870 - INFO - sqlalchemy.engine.Engine - [generated in 0.00269s] ()
+2026-03-05 00:08:27,874 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO role (id, name, code, description, is_system)
+                VALUES
+                    (gen_random_uuid(), '系统管理员', 'ADMIN', '系统管理员，拥有全部权限', TRUE),
+                    (gen_random_uuid(), '工作空间管理员', 'WORKSPACE_MANAGE', '可管理组/全局工作空间及成员', TRUE),
+                    (gen_random_uuid(), '普通用户', 'USER', '普通用户，可使用个人/组/全局空间资源', TRUE)
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:08:27,875 - INFO - sqlalchemy.engine.Engine - [generated in 0.00096s] ()
+2026-03-05 00:08:27,877 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:27,878 - INFO - MindWord - ✅ RBAC 与资源分享表初始化完成
+2026-03-05 00:08:27,898 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:27,899 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:27,901 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:27,901 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:27,903 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:27,903 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:27,905 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:27,906 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application_folder'
+                );
+            
+2026-03-05 00:08:27,906 - INFO - sqlalchemy.engine.Engine - [generated in 0.00071s] {}
+2026-03-05 00:08:27,909 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application'
+                );
+            
+2026-03-05 00:08:27,910 - INFO - sqlalchemy.engine.Engine - [generated in 0.00091s] {}
+2026-03-05 00:08:27,912 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:27,913 - INFO - MindWord - ✅ 应用相关表初始化完成
+2026-03-05 00:08:27,933 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:27,933 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:27,935 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:27,936 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:27,937 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:27,938 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:27,940 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:27,940 - INFO - sqlalchemy.engine.Engine - ALTER TABLE knowledge  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:08:27,941 - INFO - sqlalchemy.engine.Engine - [generated in 0.00028s] {}
+2026-03-05 00:08:27,944 - INFO - sqlalchemy.engine.Engine - ALTER TABLE document   ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:08:27,944 - INFO - sqlalchemy.engine.Engine - [generated in 0.00041s] {}
+2026-03-05 00:08:27,948 - INFO - sqlalchemy.engine.Engine - ALTER TABLE paragraph  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:08:27,949 - INFO - sqlalchemy.engine.Engine - [generated in 0.00076s] {}
+2026-03-05 00:08:27,951 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge_folder'
+                        );
+                    
+2026-03-05 00:08:27,952 - INFO - sqlalchemy.engine.Engine - [generated in 0.00087s] {}
+2026-03-05 00:08:27,955 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge'
+                        );
+                    
+2026-03-05 00:08:27,956 - INFO - sqlalchemy.engine.Engine - [generated in 0.00092s] {}
+2026-03-05 00:08:27,958 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'document'
+                        );
+                    
+2026-03-05 00:08:27,958 - INFO - sqlalchemy.engine.Engine - [generated in 0.00072s] {}
+2026-03-05 00:08:27,960 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'paragraph'
+                        );
+                    
+2026-03-05 00:08:27,960 - INFO - sqlalchemy.engine.Engine - [generated in 0.00066s] {}
+2026-03-05 00:08:27,962 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'milvus_collection'
+                        );
+                    
+2026-03-05 00:08:27,963 - INFO - sqlalchemy.engine.Engine - [generated in 0.00094s] {}
+2026-03-05 00:08:27,965 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'vector_embedding'
+                        );
+                    
+2026-03-05 00:08:27,966 - INFO - sqlalchemy.engine.Engine - [generated in 0.00097s] {}
+2026-03-05 00:08:27,968 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'document' AND column_name = 'is_active'
+                    
+2026-03-05 00:08:27,969 - INFO - sqlalchemy.engine.Engine - [generated in 0.00057s] {}
+2026-03-05 00:08:27,974 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'paragraph' AND column_name = 'is_active'
+                    
+2026-03-05 00:08:27,975 - INFO - sqlalchemy.engine.Engine - [generated in 0.00085s] {}
+2026-03-05 00:08:27,978 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name 
+                        FROM information_schema.columns 
+                        WHERE table_name = 'knowledge_folder' 
+                        AND column_name = 'description'
+                    
+2026-03-05 00:08:27,979 - INFO - sqlalchemy.engine.Engine - [generated in 0.00110s] {}
+2026-03-05 00:08:27,984 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM knowledge_folder WHERE name = '默认文件夹'
+2026-03-05 00:08:27,984 - INFO - sqlalchemy.engine.Engine - [generated in 0.00046s] {}
+2026-03-05 00:08:27,986 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:27,989 - INFO - MindWord - ✅ 知识库文件夹表初始化完成
+2026-03-05 00:08:28,009 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:28,010 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:28,012 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:28,013 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:28,016 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:28,016 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:28,019 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:28,019 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'tool_folder'
+                );
+            
+2026-03-05 00:08:28,020 - INFO - sqlalchemy.engine.Engine - [generated in 0.00077s] {}
+2026-03-05 00:08:28,024 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:28,025 - INFO - MindWord - ✅ 工具文件夹表初始化完成
+2026-03-05 00:08:28,065 - INFO - MindWord - ✅ 长期记忆表初始化完成
+2026-03-05 00:08:28,071 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:28,072 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS license (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    license_key TEXT NOT NULL,
+                    edition VARCHAR(16) NOT NULL DEFAULT 'CE',
+                    licensee VARCHAR(256) DEFAULT '',
+                    issued_at TIMESTAMP,
+                    expires_at TIMESTAMP,
+                    is_valid BOOLEAN DEFAULT FALSE,
+                    activated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    activated_by UUID
+                );
+            
+2026-03-05 00:08:28,073 - INFO - sqlalchemy.engine.Engine - [generated in 0.00112s] ()
+2026-03-05 00:08:28,076 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:28,077 - INFO - MindWord - ✅ License 授权表初始化完成
+2026-03-05 00:08:28,083 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:28,083 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workflow_template (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(128) NOT NULL,
+                    description TEXT DEFAULT '',
+                    workflow_data JSONB NOT NULL,
+                    user_id UUID,
+                    is_builtin BOOLEAN DEFAULT FALSE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:28,084 - INFO - sqlalchemy.engine.Engine - [generated in 0.00113s] ()
+2026-03-05 00:08:28,088 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:28,089 - INFO - MindWord - ✅ 工作流模板表初始化完成
+2026-03-05 00:08:28,092 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:28,093 - INFO - sqlalchemy.engine.Engine - SELECT chat_session.id 
+FROM chat_session 
+WHERE chat_session.is_active = false
+2026-03-05 00:08:28,094 - INFO - sqlalchemy.engine.Engine - [generated in 0.00058s] ()
+2026-03-05 00:08:28,097 - INFO - MindWord - ✅ 无需清理软删除数据
+2026-03-05 00:08:28,098 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:08:28,112 - INFO - MindWord - ✅ 资源管理器已启动
+2026-03-05 00:08:28,114 - INFO - apps.knowledge.services.resource_manager - 🚀 资源管理器启动
+2026-03-05 00:08:28,115 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:08:28,116 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:08:28,116 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:08:28,116 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:08:28,117 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒
+2026-03-05 00:08:33,312 - INFO - MindWord - Shutting down...
+2026-03-05 00:08:33,313 - INFO - MindWord - 🔌 飞书WS连接已关闭
+2026-03-05 00:08:33,313 - INFO - apps.knowledge.services.resource_manager - 🛑 资源管理器停止
+2026-03-05 00:08:33,313 - INFO - MindWord - 🧹 资源管理器已关闭
+2026-03-05 00:08:33,315 - INFO - MindWord - 🔌 数据库连接已关闭
+2026-03-05 00:08:33,316 - INFO - MindWord - 🔌 Redis连接已关闭
+2026-03-05 00:08:47,693 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:08:47,694 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:08:47,694 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:08:47,695 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:08:48,478 - INFO - MindWord - 🔍 检查数据库连接配置...
+2026-03-05 00:08:48,479 - INFO - MindWord - 📊 数据库URL: postgresql://postgres:postgrespwd@127.0.0.1:5433/db-default
+2026-03-05 00:08:48,479 - INFO - MindWord - 🔧 使用模拟数据库: false
+2026-03-05 00:08:48,479 - INFO - MindWord - 🔐 认证中间件已启用（正常模式）
+2026-03-05 00:08:48,892 - INFO - MindWord - Starting up MindWord API...
+2026-03-05 00:08:48,898 - INFO - MindWord - ✅ 应用组件初始化完成
+2026-03-05 00:08:48,953 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:48,954 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:08:48,958 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:48,959 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:08:48,962 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:48,962 - INFO - sqlalchemy.engine.Engine - [raw sql] ()
+2026-03-05 00:08:48,965 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:48,970 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,971 - INFO - sqlalchemy.engine.Engine - [generated in 0.00091s] ('user', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,975 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,976 - INFO - sqlalchemy.engine.Engine - [cached since 0.006501s ago] ('application_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,977 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,978 - INFO - sqlalchemy.engine.Engine - [cached since 0.008684s ago] ('application', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,980 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,981 - INFO - sqlalchemy.engine.Engine - [cached since 0.01101s ago] ('workspace', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,983 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,984 - INFO - sqlalchemy.engine.Engine - [cached since 0.01472s ago] ('workspace_member', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,987 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,987 - INFO - sqlalchemy.engine.Engine - [cached since 0.01796s ago] ('knowledge_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,989 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,990 - INFO - sqlalchemy.engine.Engine - [cached since 0.02006s ago] ('knowledge', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,991 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,991 - INFO - sqlalchemy.engine.Engine - [cached since 0.02192s ago] ('document', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,993 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,993 - INFO - sqlalchemy.engine.Engine - [cached since 0.02405s ago] ('paragraph', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,995 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,995 - INFO - sqlalchemy.engine.Engine - [cached since 0.02595s ago] ('tool_folder', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,996 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:48,997 - INFO - sqlalchemy.engine.Engine - [cached since 0.02773s ago] ('tool', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:48,999 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,000 - INFO - sqlalchemy.engine.Engine - [cached since 0.03032s ago] ('model', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,001 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,002 - INFO - sqlalchemy.engine.Engine - [cached since 0.0325s ago] ('chat_session', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,003 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,004 - INFO - sqlalchemy.engine.Engine - [cached since 0.03451s ago] ('chat_message', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,005 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,005 - INFO - sqlalchemy.engine.Engine - [cached since 0.0362s ago] ('chat_config', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,007 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,007 - INFO - sqlalchemy.engine.Engine - [cached since 0.03786s ago] ('workflow_template', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,009 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,009 - INFO - sqlalchemy.engine.Engine - [cached since 0.03977s ago] ('model_provider', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,010 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,011 - INFO - sqlalchemy.engine.Engine - [cached since 0.04159s ago] ('model_type_info', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,012 - INFO - sqlalchemy.engine.Engine - SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+2026-03-05 00:08:49,013 - INFO - sqlalchemy.engine.Engine - [cached since 0.04381s ago] ('long_term_memory', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+2026-03-05 00:08:49,016 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,021 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,058 - INFO - sqlalchemy.engine.Engine - SELECT "user".id, "user".email, "user".phone, "user".nick_name, "user".username, "user".password, "user".role, "user".source, "user".is_active, "user".language, "user".create_time, "user".update_time 
+FROM "user" 
+WHERE "user".username = $1::VARCHAR
+2026-03-05 00:08:49,058 - INFO - sqlalchemy.engine.Engine - [generated in 0.00121s] ('admin',)
+2026-03-05 00:08:49,064 - INFO - MindWord - ✅ 数据库初始化完成
+2026-03-05 00:08:49,070 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:08:49,111 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,112 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'workspace';
+2026-03-05 00:08:49,112 - INFO - sqlalchemy.engine.Engine - [generated in 0.00031s] ()
+2026-03-05 00:08:49,118 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace (
+                    id VARCHAR(64) PRIMARY KEY,
+                    name VARCHAR(128) NOT NULL,
+                    description VARCHAR(512) DEFAULT '',
+                    owner_id UUID NOT NULL REFERENCES "user"(id),
+                    workspace_type VARCHAR(20) DEFAULT 'personal',
+                    status VARCHAR(20) DEFAULT 'active',
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:49,120 - INFO - sqlalchemy.engine.Engine - [generated in 0.00145s] ()
+2026-03-05 00:08:49,123 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_name ON workspace(name);
+2026-03-05 00:08:49,123 - INFO - sqlalchemy.engine.Engine - [generated in 0.00045s] ()
+2026-03-05 00:08:49,126 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_status ON workspace(status);
+2026-03-05 00:08:49,126 - INFO - sqlalchemy.engine.Engine - [generated in 0.00041s] ()
+2026-03-05 00:08:49,129 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_create_time ON workspace(create_time);
+2026-03-05 00:08:49,129 - INFO - sqlalchemy.engine.Engine - [generated in 0.00044s] ()
+2026-03-05 00:08:49,131 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workspace_member (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id),
+                    user_id UUID NOT NULL REFERENCES "user"(id),
+                    role VARCHAR(50) DEFAULT 'USER',
+                    join_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    is_active BOOLEAN DEFAULT TRUE,
+                    meta JSONB DEFAULT '{}',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, user_id)
+                );
+            
+2026-03-05 00:08:49,134 - INFO - sqlalchemy.engine.Engine - [generated in 0.00203s] ()
+2026-03-05 00:08:49,136 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_workspace_id ON workspace_member(workspace_id);
+2026-03-05 00:08:49,137 - INFO - sqlalchemy.engine.Engine - [generated in 0.00043s] ()
+2026-03-05 00:08:49,140 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_user_id ON workspace_member(user_id);
+2026-03-05 00:08:49,141 - INFO - sqlalchemy.engine.Engine - [generated in 0.00052s] ()
+2026-03-05 00:08:49,144 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_is_active ON workspace_member(is_active);
+2026-03-05 00:08:49,144 - INFO - sqlalchemy.engine.Engine - [generated in 0.00046s] ()
+2026-03-05 00:08:49,147 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_workspace_member_join_time ON workspace_member(join_time);
+2026-03-05 00:08:49,147 - INFO - sqlalchemy.engine.Engine - [generated in 0.00042s] ()
+2026-03-05 00:08:49,150 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace (id, name, description, owner_id, workspace_type, status, meta, create_time, update_time)
+                SELECT 'default', '共享工作空间', '系统默认共享工作空间，所有用户都可以访问', u.id, 'shared', 'active', '{}', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.username = 'admin' AND u.is_active = TRUE
+                LIMIT 1
+                ON CONFLICT (id) DO NOTHING
+            
+2026-03-05 00:08:49,151 - INFO - sqlalchemy.engine.Engine - [generated in 0.00122s] ()
+2026-03-05 00:08:49,155 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO workspace_member (id, workspace_id, user_id, role, join_time, is_active, meta, create_time, update_time)
+                SELECT 
+                    gen_random_uuid(),
+                    'default',
+                    u.id,
+                    CASE 
+                        WHEN u.username = 'admin' THEN 'OWNER'
+                        ELSE 'USER'
+                    END,
+                    CURRENT_TIMESTAMP,
+                    TRUE,
+                    '{}',
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP
+                FROM "user" u
+                WHERE u.is_active = TRUE
+                ON CONFLICT (workspace_id, user_id) DO NOTHING;
+            
+2026-03-05 00:08:49,158 - INFO - sqlalchemy.engine.Engine - [generated in 0.00226s] ()
+2026-03-05 00:08:49,161 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,163 - INFO - MindWord - ✅ 工作空间模块初始化完成
+2026-03-05 00:08:49,169 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,169 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(64) NOT NULL UNIQUE,
+                    description VARCHAR(256) DEFAULT '',
+                    is_system BOOLEAN DEFAULT FALSE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:49,170 - INFO - sqlalchemy.engine.Engine - [generated in 0.00096s] ()
+2026-03-05 00:08:49,173 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_code ON role(code);
+2026-03-05 00:08:49,174 - INFO - sqlalchemy.engine.Engine - [generated in 0.00051s] ()
+2026-03-05 00:08:49,177 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(64) NOT NULL,
+                    code VARCHAR(128) NOT NULL UNIQUE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    action VARCHAR(32) NOT NULL,
+                    description VARCHAR(256) DEFAULT '',
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:49,178 - INFO - sqlalchemy.engine.Engine - [generated in 0.00143s] ()
+2026-03-05 00:08:49,181 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_code ON permission(code);
+2026-03-05 00:08:49,182 - INFO - sqlalchemy.engine.Engine - [generated in 0.00074s] ()
+2026-03-05 00:08:49,185 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_permission_resource_type ON permission(resource_type);
+2026-03-05 00:08:49,186 - INFO - sqlalchemy.engine.Engine - [generated in 0.00059s] ()
+2026-03-05 00:08:49,188 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS role_permission (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    permission_id UUID NOT NULL REFERENCES permission(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(role_id, permission_id)
+                );
+            
+2026-03-05 00:08:49,190 - INFO - sqlalchemy.engine.Engine - [generated in 0.00140s] ()
+2026-03-05 00:08:49,194 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_role_id ON role_permission(role_id);
+2026-03-05 00:08:49,194 - INFO - sqlalchemy.engine.Engine - [generated in 0.00046s] ()
+2026-03-05 00:08:49,197 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_role_permission_permission_id ON role_permission(permission_id);
+2026-03-05 00:08:49,197 - INFO - sqlalchemy.engine.Engine - [generated in 0.00039s] ()
+2026-03-05 00:08:49,200 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS user_role (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    role_id UUID NOT NULL REFERENCES role(id) ON DELETE CASCADE,
+                    scope VARCHAR(32) DEFAULT 'global',
+                    scope_id VARCHAR(64),
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(user_id, role_id, scope, scope_id)
+                );
+            
+2026-03-05 00:08:49,201 - INFO - sqlalchemy.engine.Engine - [generated in 0.00145s] ()
+2026-03-05 00:08:49,204 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_user_id ON user_role(user_id);
+2026-03-05 00:08:49,204 - INFO - sqlalchemy.engine.Engine - [generated in 0.00049s] ()
+2026-03-05 00:08:49,209 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_user_role_role_id ON user_role(role_id);
+2026-03-05 00:08:49,210 - INFO - sqlalchemy.engine.Engine - [generated in 0.00089s] ()
+2026-03-05 00:08:49,215 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS resource_share (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    workspace_id VARCHAR(64) NOT NULL REFERENCES workspace(id) ON DELETE CASCADE,
+                    resource_type VARCHAR(32) NOT NULL,
+                    resource_id VARCHAR(64) NOT NULL,
+                    shared_by_user_id UUID NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+                    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    UNIQUE(workspace_id, resource_type, resource_id)
+                );
+            
+2026-03-05 00:08:49,218 - INFO - sqlalchemy.engine.Engine - [generated in 0.00314s] ()
+2026-03-05 00:08:49,221 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_workspace_id ON resource_share(workspace_id);
+2026-03-05 00:08:49,222 - INFO - sqlalchemy.engine.Engine - [generated in 0.00050s] ()
+2026-03-05 00:08:49,225 - INFO - sqlalchemy.engine.Engine - CREATE INDEX IF NOT EXISTS idx_resource_share_resource ON resource_share(resource_type, resource_id);
+2026-03-05 00:08:49,225 - INFO - sqlalchemy.engine.Engine - [generated in 0.00053s] ()
+2026-03-05 00:08:49,228 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO permission (id, name, code, resource_type, action, description)
+                VALUES
+                    (gen_random_uuid(), '用户-查看', 'user:read', 'user', 'read', '查看用户'),
+                    (gen_random_uuid(), '用户-创建', 'user:create', 'user', 'create', '创建用户'),
+                    (gen_random_uuid(), '用户-更新', 'user:update', 'user', 'update', '更新用户'),
+                    (gen_random_uuid(), '用户-删除', 'user:delete', 'user', 'delete', '删除用户'),
+                    (gen_random_uuid(), '角色-查看', 'role:read', 'role', 'read', '查看角色'),
+                    (gen_random_uuid(), '角色-创建', 'role:create', 'role', 'create', '创建角色'),
+                    (gen_random_uuid(), '角色-更新', 'role:update', 'role', 'update', '更新角色'),
+                    (gen_random_uuid(), '角色-删除', 'role:delete', 'role', 'delete', '删除角色'),
+                    (gen_random_uuid(), '工作空间-查看', 'workspace:read', 'workspace', 'read', '查看工作空间'),
+                    (gen_random_uuid(), '工作空间-创建', 'workspace:create', 'workspace', 'create', '创建工作空间'),
+                    (gen_random_uuid(), '工作空间-更新', 'workspace:update', 'workspace', 'update', '更新工作空间'),
+                    (gen_random_uuid(), '工作空间-删除', 'workspace:delete', 'workspace', 'delete', '删除工作空间'),
+                    (gen_random_uuid(), '工作空间-成员', 'workspace:member', 'workspace', 'member', '管理成员'),
+                    (gen_random_uuid(), '应用-分享', 'application:share', 'application', 'share', '分享应用'),
+                    (gen_random_uuid(), '工具-分享', 'tool:share', 'tool', 'share', '分享工具'),
+                    (gen_random_uuid(), '知识库-分享', 'knowledge:share', 'knowledge', 'share', '分享知识库'),
+                    (gen_random_uuid(), '模型-分享', 'model:share', 'model', 'share', '分享模型'),
+                    (gen_random_uuid(), '操作日志-查看', 'operate_log:read', 'operate_log', 'read', '查看操作日志')
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:08:49,231 - INFO - sqlalchemy.engine.Engine - [generated in 0.00295s] ()
+2026-03-05 00:08:49,235 - INFO - sqlalchemy.engine.Engine - 
+                INSERT INTO role (id, name, code, description, is_system)
+                VALUES
+                    (gen_random_uuid(), '系统管理员', 'ADMIN', '系统管理员，拥有全部权限', TRUE),
+                    (gen_random_uuid(), '工作空间管理员', 'WORKSPACE_MANAGE', '可管理组/全局工作空间及成员', TRUE),
+                    (gen_random_uuid(), '普通用户', 'USER', '普通用户，可使用个人/组/全局空间资源', TRUE)
+                ON CONFLICT (code) DO NOTHING;
+            
+2026-03-05 00:08:49,236 - INFO - sqlalchemy.engine.Engine - [generated in 0.00127s] ()
+2026-03-05 00:08:49,239 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,241 - INFO - MindWord - ✅ RBAC 与资源分享表初始化完成
+2026-03-05 00:08:49,261 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:49,262 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,264 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:49,264 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,267 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:49,267 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,269 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,269 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application_folder'
+                );
+            
+2026-03-05 00:08:49,270 - INFO - sqlalchemy.engine.Engine - [generated in 0.00075s] {}
+2026-03-05 00:08:49,274 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'application'
+                );
+            
+2026-03-05 00:08:49,275 - INFO - sqlalchemy.engine.Engine - [generated in 0.00098s] {}
+2026-03-05 00:08:49,278 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,280 - INFO - MindWord - ✅ 应用相关表初始化完成
+2026-03-05 00:08:49,302 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:49,302 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,305 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:49,305 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,307 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:49,308 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,310 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,311 - INFO - sqlalchemy.engine.Engine - ALTER TABLE knowledge  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:08:49,311 - INFO - sqlalchemy.engine.Engine - [generated in 0.00040s] {}
+2026-03-05 00:08:49,314 - INFO - sqlalchemy.engine.Engine - ALTER TABLE document   ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:08:49,315 - INFO - sqlalchemy.engine.Engine - [generated in 0.00055s] {}
+2026-03-05 00:08:49,318 - INFO - sqlalchemy.engine.Engine - ALTER TABLE paragraph  ALTER COLUMN status TYPE VARCHAR(20);
+2026-03-05 00:08:49,319 - INFO - sqlalchemy.engine.Engine - [generated in 0.00054s] {}
+2026-03-05 00:08:49,321 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge_folder'
+                        );
+                    
+2026-03-05 00:08:49,323 - INFO - sqlalchemy.engine.Engine - [generated in 0.00084s] {}
+2026-03-05 00:08:49,326 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'knowledge'
+                        );
+                    
+2026-03-05 00:08:49,327 - INFO - sqlalchemy.engine.Engine - [generated in 0.00105s] {}
+2026-03-05 00:08:49,329 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'document'
+                        );
+                    
+2026-03-05 00:08:49,329 - INFO - sqlalchemy.engine.Engine - [generated in 0.00078s] {}
+2026-03-05 00:08:49,331 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'paragraph'
+                        );
+                    
+2026-03-05 00:08:49,333 - INFO - sqlalchemy.engine.Engine - [generated in 0.00149s] {}
+2026-03-05 00:08:49,336 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'milvus_collection'
+                        );
+                    
+2026-03-05 00:08:49,336 - INFO - sqlalchemy.engine.Engine - [generated in 0.00134s] {}
+2026-03-05 00:08:49,340 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT EXISTS (
+                            SELECT FROM information_schema.tables 
+                            WHERE table_schema = 'public' 
+                            AND table_name = 'vector_embedding'
+                        );
+                    
+2026-03-05 00:08:49,341 - INFO - sqlalchemy.engine.Engine - [generated in 0.00099s] {}
+2026-03-05 00:08:49,343 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'document' AND column_name = 'is_active'
+                    
+2026-03-05 00:08:49,344 - INFO - sqlalchemy.engine.Engine - [generated in 0.00066s] {}
+2026-03-05 00:08:49,350 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name FROM information_schema.columns
+                        WHERE table_schema = 'public' AND table_name = 'paragraph' AND column_name = 'is_active'
+                    
+2026-03-05 00:08:49,351 - INFO - sqlalchemy.engine.Engine - [generated in 0.00100s] {}
+2026-03-05 00:08:49,355 - INFO - sqlalchemy.engine.Engine - 
+                        SELECT column_name 
+                        FROM information_schema.columns 
+                        WHERE table_name = 'knowledge_folder' 
+                        AND column_name = 'description'
+                    
+2026-03-05 00:08:49,355 - INFO - sqlalchemy.engine.Engine - [generated in 0.00087s] {}
+2026-03-05 00:08:49,358 - INFO - sqlalchemy.engine.Engine - SELECT COUNT(*) FROM knowledge_folder WHERE name = '默认文件夹'
+2026-03-05 00:08:49,359 - INFO - sqlalchemy.engine.Engine - [generated in 0.00049s] {}
+2026-03-05 00:08:49,362 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,365 - INFO - MindWord - ✅ 知识库文件夹表初始化完成
+2026-03-05 00:08:49,388 - INFO - sqlalchemy.engine.Engine - select pg_catalog.version()
+2026-03-05 00:08:49,389 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,391 - INFO - sqlalchemy.engine.Engine - select current_schema()
+2026-03-05 00:08:49,391 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,393 - INFO - sqlalchemy.engine.Engine - show standard_conforming_strings
+2026-03-05 00:08:49,394 - INFO - sqlalchemy.engine.Engine - [raw sql] {}
+2026-03-05 00:08:49,395 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,396 - INFO - sqlalchemy.engine.Engine - 
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables 
+                    WHERE table_schema = 'public' 
+                    AND table_name = 'tool_folder'
+                );
+            
+2026-03-05 00:08:49,397 - INFO - sqlalchemy.engine.Engine - [generated in 0.00095s] {}
+2026-03-05 00:08:49,403 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,405 - INFO - MindWord - ✅ 工具文件夹表初始化完成
+2026-03-05 00:08:49,453 - INFO - MindWord - ✅ 长期记忆表初始化完成
+2026-03-05 00:08:49,458 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,458 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS license (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    license_key TEXT NOT NULL,
+                    edition VARCHAR(16) NOT NULL DEFAULT 'CE',
+                    licensee VARCHAR(256) DEFAULT '',
+                    issued_at TIMESTAMP,
+                    expires_at TIMESTAMP,
+                    is_valid BOOLEAN DEFAULT FALSE,
+                    activated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    activated_by UUID
+                );
+            
+2026-03-05 00:08:49,460 - INFO - sqlalchemy.engine.Engine - [generated in 0.00160s] ()
+2026-03-05 00:08:49,464 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,466 - INFO - MindWord - ✅ License 授权表初始化完成
+2026-03-05 00:08:49,472 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,472 - INFO - sqlalchemy.engine.Engine - 
+                CREATE TABLE IF NOT EXISTS workflow_template (
+                    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+                    name VARCHAR(128) NOT NULL,
+                    description TEXT DEFAULT '',
+                    workflow_data JSONB NOT NULL,
+                    user_id UUID,
+                    is_builtin BOOLEAN DEFAULT FALSE,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            
+2026-03-05 00:08:49,473 - INFO - sqlalchemy.engine.Engine - [generated in 0.00111s] ()
+2026-03-05 00:08:49,476 - INFO - sqlalchemy.engine.Engine - COMMIT
+2026-03-05 00:08:49,478 - INFO - MindWord - ✅ 工作流模板表初始化完成
+2026-03-05 00:08:49,481 - INFO - sqlalchemy.engine.Engine - BEGIN (implicit)
+2026-03-05 00:08:49,483 - INFO - sqlalchemy.engine.Engine - SELECT chat_session.id 
+FROM chat_session 
+WHERE chat_session.is_active = false
+2026-03-05 00:08:49,483 - INFO - sqlalchemy.engine.Engine - [generated in 0.00070s] ()
+2026-03-05 00:08:49,487 - INFO - MindWord - ✅ 无需清理软删除数据
+2026-03-05 00:08:49,488 - INFO - sqlalchemy.engine.Engine - ROLLBACK
+2026-03-05 00:08:49,502 - INFO - MindWord - ✅ 资源管理器已启动
+2026-03-05 00:08:49,504 - INFO - apps.knowledge.services.resource_manager - 🚀 资源管理器启动
+2026-03-05 00:08:49,505 - INFO - apps.knowledge.services.resource_manager - 🧹 开始执行清理任务
+2026-03-05 00:08:49,506 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个过期Redis任务
+2026-03-05 00:08:49,506 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 个临时文件
+2026-03-05 00:08:49,507 - INFO - apps.knowledge.services.resource_manager - ✅ 清理了 0 条过期数据库记录
+2026-03-05 00:08:49,507 - INFO - apps.knowledge.services.resource_manager - ⏱️ 清理任务完成，耗时: 0.00秒

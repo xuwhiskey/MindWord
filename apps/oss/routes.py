@@ -161,7 +161,15 @@ async def get_file(
         media_type = "application/octet-stream"
         if ct_path.is_file():
             media_type = ct_path.read_text(encoding="utf-8").strip() or media_type
-        return FileResponse(path, media_type=media_type, filename=file_id)
+        # 尝试读取原始文件名（由 upload_chat_file 或 document_generate 写入）
+        base_file_id = file_id.rsplit(".", 1)[0] if "." in file_id else file_id
+        meta_path = _UPLOAD_DIR / f"{base_file_id}.meta"
+        original_name = file_id
+        if meta_path.is_file():
+            meta_lines = meta_path.read_text(encoding="utf-8").strip().splitlines()
+            if meta_lines:
+                original_name = meta_lines[0]
+        return FileResponse(path, media_type=media_type, filename=original_name)
     try:
         return success_response(data={
             "id": file_id,
@@ -185,20 +193,22 @@ async def download_file(
     current_user: User = Depends(get_current_active_user),
     db: AsyncSession = Depends(get_async_db)
 ):
-    """下载文件"""
-    try:
-        # 这里应该实现文件下载逻辑
-        # 返回文件流
-        return FileResponse(
-            path="example.pdf",
-            filename="example.pdf",
-            media_type="application/pdf"
-        )
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=str(e)
-        )
+    """下载文件（需认证）"""
+    path = _get_file_path(file_id)
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="文件不存在")
+    ct_path = _get_content_type_path(file_id)
+    media_type = "application/octet-stream"
+    if ct_path.is_file():
+        media_type = ct_path.read_text(encoding="utf-8").strip() or media_type
+    base_file_id = file_id.rsplit(".", 1)[0] if "." in file_id else file_id
+    meta_path = _UPLOAD_DIR / f"{base_file_id}.meta"
+    original_name = file_id
+    if meta_path.is_file():
+        meta_lines = meta_path.read_text(encoding="utf-8").strip().splitlines()
+        if meta_lines:
+            original_name = meta_lines[0]
+    return FileResponse(path, media_type=media_type, filename=original_name)
 
 
 @router.delete("/file/{file_id}")

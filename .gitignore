@@ -3,5 +3,9 @@ apps/oss/uploads/
 nul
 data/logs
 data/one-api.db
-data/one-api.db
 data/logs/oneapi-20260225.log
+.claude/settings.local.json
+config/oneapi_config.json
+__pycache__/
+*.pyc
+

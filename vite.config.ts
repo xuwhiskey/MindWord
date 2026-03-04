@@ -66,15 +66,15 @@ export default defineConfig((conf: any) => {
     ws: true, // 启用WebSocket支持
   }
 
-  // 前端静态资源转发到本身
-  proxyConf[`^${ENV.VITE_BASE_PATH}.+\/oss\/file\/.*$`] = {
-    target: `http://127.0.0.1:8080`,
+  // OSS 文件下载代理到后端（FastAPI 8000），支持 /oss/file/ 和 /admin/oss/file/ 两种路径
+  proxyConf['/oss/file/'] = {
+    target: 'http://127.0.0.1:8000',
     changeOrigin: true,
   }
-  // 前端静态资源转发到本身
-  proxyConf[`^${ENV.VITE_BASE_PATH}oss\/file\/.*$`] = {
-    target: `http://127.0.0.1:8080`,
+  proxyConf[`${ENV.VITE_BASE_PATH}oss/file/`] = {
+    target: 'http://127.0.0.1:8000',
     changeOrigin: true,
+    rewrite: (path: string) => path.replace(ENV.VITE_BASE_PATH, '/'),
   }
   // 前端静态资源转发到本身
   proxyConf[ENV.VITE_BASE_PATH] = {

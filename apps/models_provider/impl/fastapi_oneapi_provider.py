@@ -79,7 +79,7 @@ class OneAPIModelCredential(BaseModelCredential):
                 "attrs": {
                     "type": "number",
                     "min": 1,
-                    "max": 8192,
+                    "max": 81920,
                     "placeholder": "请输入最大令牌数"
                 },
                 "props_info": {"description": "生成的最大令牌数"}

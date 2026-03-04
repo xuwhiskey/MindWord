@@ -187,7 +187,6 @@
               :show-file-list="false"
               :accept="getAcceptList()"
               :on-change="(file: any, fileList: any) => uploadFile(file, fileList)"
-              v-model:file-list="fileAllList"
               ref="upload"
             >
               <el-tooltip
@@ -242,7 +241,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, nextTick, reactive } from 'vue'
 import { t } from '@/locales'
-import applicationApi from '@/api/application/application'
 import { MsgWarning } from '@/utils/message'
 import { type chatType } from '@/api/type/application'
 import { useRoute, useRouter } from 'vue-router'
@@ -383,15 +381,7 @@ const uploadFile = async (file: any, fileList: any) => {
     const res = await props.openChatId()
     chatId_context.value = res
   }
-  const api =
-    props.type === 'debug-ai-chat'
-      ? applicationApi.postUploadFile(
-          file.raw,
-          'TEMPORARY_120_MINUTE',
-          'TEMPORARY_120_MINUTE',
-          uploadLoading,
-        )
-      : chatAPI.postUploadFile(file.raw, chatId_context.value, 'CHAT', uploadLoading)
+  const api = chatAPI.postUploadFile(file.raw, chatId_context.value, 'CHAT', uploadLoading)
   api.then((ok) => {
     inner.url = ok.data
     const split_path = ok.data.split('/')

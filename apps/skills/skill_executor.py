@@ -462,7 +462,32 @@ async def _execute_single_mode(
     if not instructions:
         return {"answer": f"技能 [{skill_id}] 未找到或内容为空。", "command": "", "raw_output": ""}
 
-    question = _get_question(context)
+    # 优先使用 node_data.prompt（经过模板替换），这样上游节点数据可传入
+    raw_prompt = node_data.get("prompt", "") or ""
+    if raw_prompt:
+        try:
+            from apps.application.services.business_logic_service import _substitute_template
+            question = _substitute_template(raw_prompt, context)
+        except Exception:
+            question = raw_prompt
+    else:
+        question = _get_question(context)
+
+    # 自动注入上游节点输出（content、answer 等），确保技能可使用上游数据
+    upstream_parts: List[str] = []
+    _useful_fields = (".content", ".answer", ".data")
+    for ctx_key, ctx_val in context.items():
+        if not ctx_val or ctx_key.startswith(node_id) or ctx_key.startswith("_"):
+            continue
+        if any(ctx_key.endswith(f) for f in _useful_fields):
+            val_str = str(ctx_val)
+            # 避免重复：如果 question 中已包含该内容则跳过
+            if val_str[:200] not in question[:2000]:
+                upstream_parts.append(f"[上游数据 - {ctx_key}]\n{val_str}")
+    if upstream_parts:
+        upstream_text = "\n\n".join(upstream_parts)
+        question = f"{upstream_text}\n\n{question}"
+
     history = _get_history_context(context)
     question_with_history = _build_question_with_history(question, history)
     print(f"\n{'#' * 60}")

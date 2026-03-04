@@ -1,4 +1,4 @@
 {
-  "base_url": "http://one-api:3000",
-  "api_key": ""
+  "base_url": "http://localhost:3005",
+  "api_key": "sk-jMACF7mW9xK3of2IAb148d488eC5434181AeFf0190Ce27F2"
 }

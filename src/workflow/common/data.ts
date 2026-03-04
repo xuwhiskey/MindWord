@@ -236,6 +236,27 @@ export const documentExtractNode = {
     },
   },
 }
+export const documentGenerateNode = {
+  type: WorkflowType.DocumentGenerateNode,
+  text: t('views.applicationWorkflow.nodes.documentGenerateNode.text'),
+  label: t('views.applicationWorkflow.nodes.documentGenerateNode.label'),
+  height: 300,
+  properties: {
+    stepName: t('views.applicationWorkflow.nodes.documentGenerateNode.label'),
+    config: {
+      fields: [
+        {
+          label: t('views.applicationWorkflow.nodes.documentGenerateNode.documentPaths'),
+          value: 'document_paths',
+        },
+        {
+          label: t('views.applicationWorkflow.nodes.documentGenerateNode.status'),
+          value: 'status',
+        },
+      ],
+    },
+  },
+}
 export const imageUnderstandNode = {
   type: WorkflowType.ImageUnderstandNode,
   text: t('views.applicationWorkflow.nodes.imageUnderstandNode.text'),
@@ -489,7 +510,7 @@ export const menuNodes = [
   },
   {
     label: t('views.applicationWorkflow.nodes.classify.other'),
-    list: [mcpNode, documentExtractNode, toolNode],
+    list: [mcpNode, documentExtractNode, documentGenerateNode, toolNode],
   },
   {
     label: t('views.applicationWorkflow.nodes.classify.messageChannel'),
@@ -570,6 +591,7 @@ export const nodeDict: any = {
   [WorkflowType.FormNode]: formNode,
   [WorkflowType.Application]: applicationNode,
   [WorkflowType.DocumentExtractNode]: documentExtractNode,
+  [WorkflowType.DocumentGenerateNode]: documentGenerateNode,
   [WorkflowType.VariableAssignNode]: variableAssignNode,
   [WorkflowType.McpNode]: mcpNode,
   [WorkflowType.FeishuReceiveNode]: feishuReceiveNode,

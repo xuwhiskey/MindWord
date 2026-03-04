@@ -228,7 +228,7 @@ async def call_oneapi_model(model_name: str, messages, credentials: dict, model_
                 request_data["top_p"] = model_params_setting["top_p"]
             if "max_tokens" in model_params_setting:
                 request_data["max_tokens"] = model_params_setting["max_tokens"]
-        async with httpx.AsyncClient(timeout=60.0, **get_httpx_proxy_kwargs()) as client:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(300.0), **get_httpx_proxy_kwargs()) as client:
             response = await client.post(
                 f"{base_url}/v1/chat/completions",
                 json=request_data,
@@ -259,9 +259,13 @@ async def call_oneapi_model(model_name: str, messages, credentials: dict, model_
                     raise
             raise Exception("配额不足，请联系管理员。")
         raise Exception(f"One-API 调用失败: {response.status_code} - {response.text}")
+    except httpx.TimeoutException as e:
+        print(f"❌ One-API 模型调用超时（300s）: {type(e).__name__}")
+        raise Exception(f"One-API 模型调用超时，请检查网络或减少输入长度")
     except Exception as e:
-        print(f"❌ One-API 模型调用失败: {e}")
-        raise Exception(f"One-API 模型调用失败: {str(e)}")
+        err_msg = str(e) or type(e).__name__
+        print(f"❌ One-API 模型调用失败: {err_msg}")
+        raise Exception(f"One-API 模型调用失败: {err_msg}")
 
 router = APIRouter(prefix="/model", tags=["模型管理"])
 

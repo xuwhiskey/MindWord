@@ -1,7 +1,24 @@
 {
   "permissions": {
     "allow": [
-      "Bash(find:*)"
+      "Bash(find:*)",
+      "Bash(curl:*)",
+      "Bash(tasklist:*)",
+      "Bash(wmic process:*)",
+      "Bash(\"C:/Users/13546/miniconda3/envs/pytorch_cv/python.exe\":*)",
+      "Bash(taskkill:*)",
+      "Bash(ping:*)",
+      "Bash(nslookup:*)",
+      "Bash(xargs grep:*)",
+      "Bash(xargs:*)",
+      "Bash(ls:*)",
+      "mcp__ide__getDiagnostics",
+      "Bash(file *:*)",
+      "Bash(unzip:*)",
+      "Bash(python3:*)",
+      "Bash(pip install:*)",
+      "Bash(/c/Users/13546/miniconda3/python:*)",
+      "Bash(PYTHONIOENCODING=utf-8 /c/Users/13546/miniconda3/python:*)"
     ]
   }
 }

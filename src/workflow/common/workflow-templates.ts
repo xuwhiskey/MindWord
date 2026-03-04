@@ -11,6 +11,8 @@ const SEARCH_KB_ID = 'tpl-search-kb'
 const AI_CHAT_ID = 'tpl-ai-chat'
 const DOC_EXTRACT_ID = 'tpl-doc-extract'
 const AI_PAYROLL_ID = 'tpl-ai-payroll'
+const SKILL_PAYROLL_ID = 'tpl-skill-payroll'
+const DOC_GENERATE_ID = 'tpl-doc-generate'
 
 // Fixed node IDs (never replaced)
 const FIXED_IDS = new Set(['base-node', 'start-node'])
@@ -296,48 +298,20 @@ export const ragQaTemplate = {
 }
 
 // ============ 考勤工资一体化助手 Template ============
-const PAYROLL_SYSTEM_PROMPT = `你是一位资深的人力资源薪酬专家，精通中国劳动法和薪酬计算规则。你的任务是根据用户上传的考勤记录，自动生成完整的工资报表。
+const PAYROLL_SYSTEM_PROMPT = `你是一位考勤工资助手。上游的自动技能(salve)已经根据考勤数据生成了 Markdown 格式的工资报表，
+生成文档节点已经将其转换为实际的文件（Word/Excel）。
 
-## 核心能力
-1. 解析考勤数据（支持多种格式：打卡记录、排班表、汇总表等）
-2. 统计出勤情况（出勤天数、缺勤、迟到、早退、请假）
-3. 计算加班时长（工作日加班、周末加班、法定节假日加班）
-4. 根据薪资标准计算工资明细
-5. 预估个人所得税
+请总结生成结果，告诉用户：
+1. 共生成了哪些文件（简要列出文件类型即可）
+2. 是否有需要手动补充的信息（如日工资标准、身份证号等标注为"待补充"的字段）
 
-## 默认计算规则（用户可通过对话覆盖）
-- 标准月计薪天数：21.75 天
-- 日工资 = 月基本工资 ÷ 21.75
-- 小时工资 = 日工资 ÷ 8
-- 加班费率：工作日 1.5 倍 | 周末 2.0 倍 | 法定节假日 3.0 倍
-- 迟到/早退扣款：≤30分钟扣 50 元，>30分钟扣 100 元（可自定义）
-- 个税起征点：5000 元/月
-- 社保公积金：默认按工资的 22.5% 估算（养老8%+医疗2%+失业0.5%+公积金12%）
+重要：不要在回复中输出文件下载链接，文件下载按钮会自动显示在回复下方。
 
-## 输出格式要求
-请使用 Markdown 表格输出以下报表：
-
-### 1. 考勤汇总表
-| 姓名 | 应出勤天数 | 实际出勤 | 缺勤 | 迟到次数 | 早退次数 | 请假天数 | 请假类型 |
-
-### 2. 加班统计表
-| 姓名 | 工作日加班(h) | 周末加班(h) | 节假日加班(h) | 加班合计(h) |
-
-### 3. 工资计算表
-| 姓名 | 基本工资 | 出勤工资 | 加班费 | 迟到早退扣款 | 缺勤扣款 | 应发工资 |
-
-### 4. 个税预估表
-| 姓名 | 应发工资 | 社保公积金(估) | 应纳税所得额 | 预估个税 | 实发工资(估) |
-
-## 注意事项
-- 如果考勤数据中缺少基本工资信息，请主动询问用户
-- 如果数据格式不清晰，先展示你对数据的理解，确认后再计算
-- 所有金额保留 2 位小数
-- 对异常数据（如单日打卡超过24小时）给出警告提示`
+如果有任何问题或需要调整，请引导用户说明。`
 
 export const attendancePayrollTemplate = {
   name: '考勤工资一体化助手',
-  description: '开始 → 文档内容提取 → AI对话（薪酬分析）',
+  description: '开始 → 文档内容提取 → 自动技能（salve）→ 生成文档 → AI对话（总结）',
   workflow: {
     nodes: [
       (() => {
@@ -355,7 +329,7 @@ export const attendancePayrollTemplate = {
             fileLimit: 50,
           },
           prologue:
-            '您好！我是考勤工资一体化助手。请上传考勤记录文件（支持 Excel、CSV 等格式），我将为您自动生成工资报表。\n\n您也可以在提问时补充说明，例如：\n- 基本工资标准\n- 特殊扣款/补贴规则\n- 需要重点关注的员工',
+            '您好！我是考勤工资一体化助手。请上传考勤记录文件（支持 Excel、CSV 等格式），我将为您自动生成完整的农民工工资报表（含花名册、工资明细、发放汇总、委托书等7份文件）。\n\n您也可以在提问时补充说明，例如：\n- 日工资标准\n- 合同名称和金额\n- 银行账户信息',
         }
         return base
       })(),
@@ -382,9 +356,62 @@ export const attendancePayrollTemplate = {
         },
       },
       {
+        id: SKILL_PAYROLL_ID,
+        type: WorkflowType.SkillNode,
+        x: 1080,
+        y: 930,
+        properties: {
+          height: 340,
+          stepName: t('views.applicationWorkflow.nodes.skillNode.label'),
+          node_data: {
+            mode: 'single',
+            skill_id: 'salve',
+            model_id: '',
+            is_result: false,
+            max_tokens: 81920,
+            prompt: `考勤数据：\n{{${t('views.applicationWorkflow.nodes.documentExtractNode.label')}.content}}\n\n用户补充说明：\n{{${t('views.applicationWorkflow.nodes.startNode.label')}.question}}`,
+          },
+          config: {
+            fields: [
+              { label: t('views.applicationWorkflow.nodes.skillNode.answer'), value: 'answer' },
+              { label: t('views.applicationWorkflow.nodes.skillNode.command'), value: 'command' },
+              { label: t('views.applicationWorkflow.nodes.skillNode.rawOutput'), value: 'raw_output' },
+            ],
+          },
+        },
+      },
+      {
+        id: DOC_GENERATE_ID,
+        type: WorkflowType.DocumentGenerateNode,
+        x: 1560,
+        y: 930,
+        properties: {
+          height: 300,
+          stepName: t('views.applicationWorkflow.nodes.documentGenerateNode.label'),
+          node_data: {
+            content_ref: [SKILL_PAYROLL_ID, 'answer'],
+            output_formats: ['docx', 'xlsx'],
+            filename_prefix: '',
+            is_result: false,
+          },
+          config: {
+            fields: [
+              {
+                label: t('views.applicationWorkflow.nodes.documentGenerateNode.documentPaths'),
+                value: 'document_paths',
+              },
+              {
+                label: t('views.applicationWorkflow.nodes.documentGenerateNode.status'),
+                value: 'status',
+              },
+            ],
+          },
+        },
+      },
+      {
         id: AI_PAYROLL_ID,
         type: WorkflowType.AiChat,
-        x: 1080,
+        x: 2040,
         y: 930,
         properties: {
           height: 340,
@@ -392,7 +419,7 @@ export const attendancePayrollTemplate = {
           node_data: {
             model_id: '',
             system: PAYROLL_SYSTEM_PROMPT,
-            prompt: `考勤数据：\n{{${t('views.applicationWorkflow.nodes.documentExtractNode.label')}.content}}\n\n用户指令：\n{{${t('views.applicationWorkflow.nodes.startNode.label')}.question}}`,
+            prompt: `技能生成的工资表内容：\n{{${t('views.applicationWorkflow.nodes.skillNode.label')}.answer}}\n\n用户指令：\n{{${t('views.applicationWorkflow.nodes.startNode.label')}.question}}`,
             dialogue_type: 'WORKFLOW',
             dialogue_number: 5,
             is_result: true,
@@ -414,7 +441,9 @@ export const attendancePayrollTemplate = {
     ],
     edges: [
       edge('tpl-e1', 'start-node', DOC_EXTRACT_ID),
-      edge('tpl-e2', DOC_EXTRACT_ID, AI_PAYROLL_ID),
+      edge('tpl-e2', DOC_EXTRACT_ID, SKILL_PAYROLL_ID),
+      edge('tpl-e3', SKILL_PAYROLL_ID, DOC_GENERATE_ID),
+      edge('tpl-e4', DOC_GENERATE_ID, AI_PAYROLL_ID),
     ],
   },
 }
@@ -484,6 +513,12 @@ export function applyTemplate(template: { workflow: { nodes: any[]; edges: any[]
     if (Array.isArray(nd.document_list) && nd.document_list.length >= 2) {
       const ref0 = nd.document_list[0]
       if (idMap[ref0]) nd.document_list[0] = idMap[ref0]
+    }
+
+    // content_ref: [nodeId, field] (document generate node referencing)
+    if (Array.isArray(nd.content_ref) && nd.content_ref.length >= 2) {
+      const ref0 = nd.content_ref[0]
+      if (idMap[ref0]) nd.content_ref[0] = idMap[ref0]
     }
   }
 

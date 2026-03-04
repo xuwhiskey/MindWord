@@ -205,6 +205,14 @@ export default {
       text: 'Extract content from documents',
       content: 'Document Content'
     },
+    documentGenerateNode: {
+      label: 'Document Generate',
+      text: 'Convert formatted content to document files (Word, Excel, etc.)',
+      content: 'Content Source',
+      outputFormat: 'Output Format',
+      documentPaths: 'Generated File Paths',
+      status: 'Generation Status',
+    },
     imageUnderstandNode: {
       label: 'Image Understanding',
       text: 'Analyze images to identify objects, scenes, and provide answers',

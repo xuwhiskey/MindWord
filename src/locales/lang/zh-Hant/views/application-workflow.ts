@@ -204,6 +204,14 @@ export default {
       text: '提取文檔中的內容',
       content: '文檔內容'
     },
+    documentGenerateNode: {
+      label: '生成文檔',
+      text: '將格式化內容轉換為文檔檔案（Word、Excel等）',
+      content: '內容來源',
+      outputFormat: '輸出格式',
+      documentPaths: '生成的檔案路徑',
+      status: '生成狀態',
+    },
     imageUnderstandNode: {
       label: '圖片理解',
       text: '識別出圖片中的物件、場景等信息回答用戶問題',

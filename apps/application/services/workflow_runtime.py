@@ -81,6 +81,23 @@ class WorkflowGraphResult:
     orchestration_error: Optional[str] = None
     node_connection_state: Optional[Dict[str, Any]] = None
     show_knowledge: Optional[bool] = None
+    document_paths: List[Dict[str, str]] = field(default_factory=list)
+
+
+def _collect_document_paths(context: Dict[str, Any]) -> List[Dict[str, str]]:
+    """从 context 中收集所有 document-generate-node 产出的文件信息。"""
+    files: List[Dict[str, str]] = []
+    for k, v in context.items():
+        if k.endswith(".document_files") and isinstance(v, list):
+            files.extend(v)
+    # 兼容：如果没有 document_files，从 document_paths 构建
+    if not files:
+        for k, v in context.items():
+            if k.endswith(".document_paths") and isinstance(v, list):
+                for p in v:
+                    name = str(p).split("/")[-1] if "/" in str(p) else str(p)
+                    files.append({"path": str(p), "name": name})
+    return files
 
 
 def build_tool_mapping_for_workflow(
@@ -141,6 +158,8 @@ def _init_base_context(
         ctx[f"{actual_id}.file_list"] = file_list
     if document_texts:
         ctx[f"{actual_id}.document_texts"] = document_texts
+        # 同时存储为 .document，供 document-extract-node 的 document_list 引用
+        ctx[f"{actual_id}.document"] = document_texts
 
     # 兼容别名：当实际 ID 不是 "start-node" 时，也设置 "start-node.*" 别名
     if actual_id != "start-node":
@@ -157,6 +176,7 @@ def _init_base_context(
             ctx["start-node.file_list"] = file_list
         if document_texts:
             ctx["start-node.document_texts"] = document_texts
+            ctx["start-node.document"] = document_texts
 
     # global 命名空间（别名，供 {{global.time}} 等模板使用）
     ctx["global.time"] = now_str
@@ -531,6 +551,16 @@ async def _run_single_node(
             context[f"{node_id}.chunks"] = dr.chunks
             return "continue", None, None
 
+        if node_type == "document-generate-node":
+            from apps.application.services.document_generate_service import run_document_generate_node
+            result = run_document_generate_node(node_data, context, chat_id=context.get("chat_id", ""))
+            context[f"{node_id}.document_paths"] = result.get("document_paths", [])
+            context[f"{node_id}.document_files"] = result.get("document_files", [])
+            context[f"{node_id}.status"] = result.get("status", "error")
+            if node_data.get("is_result", False):
+                return "finished", str(result.get("document_paths", [])), True
+            return "continue", None, None
+
         if node_type == "mcp-node":
             if mcp_executor:
                 result, _ = run_mcp_node(node_data, context, mcp_executor)
@@ -857,6 +887,7 @@ async def execute_workflow_graph(
                             current_question=context.get("_current_question", question),
                             node_connection_state=conn_state,
                             show_knowledge=context.get("_show_knowledge"),
+                            document_paths=_collect_document_paths(context),
                         )
 
         # 飞书模式：所有节点执行完毕后，返回延迟的回复结果
@@ -870,6 +901,7 @@ async def execute_workflow_graph(
                 current_question=context.get("_current_question", question),
                 node_connection_state=conn_state,
                 show_knowledge=context.get("_show_knowledge"),
+                document_paths=_collect_document_paths(context),
             )
 
         # 图执行完毕但未产生回复：不退化到 AI 对话，直接返回调试提示

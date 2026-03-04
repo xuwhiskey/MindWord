@@ -174,6 +174,30 @@ def run_document_extract_node(
     doc_path_ref: List[str] = node_data.get("document_list") or []
     doc_value = _get_from_context(context, doc_path_ref)
 
+    # 如果值已经是纯文本内容（由上游预提取），直接使用，无需再加载文件
+    if isinstance(doc_value, str) and doc_value.strip():
+        # 判断是否为文件路径（包含扩展名且路径存在）还是已提取的文本
+        from pathlib import Path as _P
+        is_likely_path = (
+            "\n" not in doc_value[:200]
+            and len(doc_value) < 500
+            and any(doc_value.rstrip().endswith(ext) for ext in ('.txt', '.pdf', '.docx', '.xlsx', '.csv', '.md', '.html'))
+        )
+        if not is_likely_path:
+            # 已经是提取后的文本内容，直接切分
+            try:
+                try:
+                    from langchain_text_splitter import RecursiveCharacterTextSplitter
+                except Exception:
+                    from langchain.text_splitter import RecursiveCharacterTextSplitter  # type: ignore
+                splitter = RecursiveCharacterTextSplitter(
+                    chunk_size=chunk_size, chunk_overlap=chunk_overlap, length_function=len,
+                )
+                chunks = splitter.split_text(doc_value)
+            except Exception:
+                chunks = [doc_value]
+            return DocumentExtractResult(content=doc_value, chunks=chunks)
+
     # 归一化为路径列表
     if isinstance(doc_value, str):
         paths = [doc_value]

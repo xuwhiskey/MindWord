@@ -54,6 +54,11 @@
             @openParagraphDocument="(val: string) => emit('openParagraphDocument', val)"
             v-if="showSource(chatRecord) && index === (chatRecord.answer_text_list?.length || 0) - 1"
           />
+
+          <DocumentFilesComponent
+            :documentPaths="chatRecord.document_paths"
+            v-if="showSource(chatRecord) && chatRecord.document_paths?.length && index === (chatRecord.answer_text_list?.length || 0) - 1"
+          />
         </div>
       </div>
     </template>
@@ -82,6 +87,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue'
 import KnowledgeSourceComponent from '@/components/ai-chat/component/knowledge-source-component/index.vue'
+import DocumentFilesComponent from '@/components/ai-chat/component/document-files-component/index.vue'
 import MdRenderer from '@/components/markdown/MdRenderer.vue'
 import OperationButton from '@/components/ai-chat/component/operation-button/index.vue'
 import { type chatType } from '@/api/type/application'

@@ -459,6 +459,31 @@ app.include_router(chat_router, prefix="/chat/api", tags=["聊天管理"])
 # 聊天端文件上传
 app.include_router(oss_router, prefix="/chat/api", tags=["聊天文件存储"])
 
+# 公开的文件下载端点（无需认证，用于AI生成的文档下载链接）
+from fastapi.responses import FileResponse as _FileResponse
+from pathlib import Path as _Path
+_PUBLIC_UPLOAD_DIR = _Path(__file__).resolve().parent / "apps" / "oss" / "uploads"
+
+@app.get("/oss/file/{file_id}")
+async def public_file_download(file_id: str):
+    """公开文件下载（用于AI回答中的文档下载链接）"""
+    path = _PUBLIC_UPLOAD_DIR / file_id
+    if not path.is_file():
+        from fastapi import HTTPException as _HTTPException
+        raise _HTTPException(status_code=404, detail="文件不存在")
+    ct_path = _PUBLIC_UPLOAD_DIR / f"{file_id.rsplit('.', 1)[0] if '.' in file_id else file_id}.content_type"
+    media_type = "application/octet-stream"
+    if ct_path.is_file():
+        media_type = ct_path.read_text(encoding="utf-8").strip() or media_type
+    base_file_id = file_id.rsplit(".", 1)[0] if "." in file_id else file_id
+    meta_path = _PUBLIC_UPLOAD_DIR / f"{base_file_id}.meta"
+    original_name = file_id
+    if meta_path.is_file():
+        meta_lines = meta_path.read_text(encoding="utf-8").strip().splitlines()
+        if meta_lines:
+            original_name = meta_lines[0]
+    return _FileResponse(path, media_type=media_type, filename=original_name)
+
 # 聊天端用户认证
 app.include_router(chat_user_router, prefix="/chat/api", tags=["聊天用户"])
 

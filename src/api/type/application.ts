@@ -86,6 +86,10 @@ interface chatType {
     audio_list: Array<any>
     other_list: Array<any>
   }
+  /**
+   * 生成文档节点产出的文件列表
+   */
+  document_paths?: Array<string | { path: string; name: string }>
 }
 
 interface Node {

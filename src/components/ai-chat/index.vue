@@ -466,6 +466,9 @@ const getWrite = (chat: any, reader: any, stream: boolean) => {
                   if (Array.isArray(json.execution_details)) {
                     chat.execution_details = json.execution_details
                   }
+                  if (Array.isArray(json.document_paths) && json.document_paths.length > 0) {
+                    chat.document_paths = json.document_paths
+                  }
                   if (json.workflow_debug) {
                     // console.log ...
                   }
